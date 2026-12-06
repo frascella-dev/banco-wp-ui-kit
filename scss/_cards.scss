@@ -1,0 +1,146 @@
+/* Cards --------------------------------------------------------------------- */
+
+.banco-card {
+	background: var(--banco-card);
+	border: 1px solid var(--banco-line);
+	border-radius: var(--banco-radius);
+	box-shadow: var(--banco-shadow-xs);
+	margin-bottom: 20px;
+	min-width: 0;
+}
+
+/* Edge-to-edge content (tables, lists) and footers keep to the rounded corners. */
+
+.banco-card.has-flush,
+.banco-card.has-foot {
+	overflow: clip;
+}
+
+a.banco-card {
+	color: inherit;
+	display: block;
+	text-decoration: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+a.banco-card:hover {
+	border-color: var(--banco-line-strong);
+	box-shadow: var(--banco-shadow-md);
+}
+
+a.banco-card:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: 2px;
+}
+
+.banco-card__head {
+	align-items: flex-start;
+	display: flex;
+	gap: 14px;
+	padding: 20px var(--banco-pad) 0;
+}
+
+.banco-card__head:last-child {
+	padding-bottom: 20px;
+}
+
+.banco-card__head.is-divided {
+	border-bottom: 1px solid var(--banco-line);
+	padding-bottom: 16px;
+}
+
+.banco-card__icon {
+	align-items: center;
+	background: var(--banco-brand-soft);
+	border-radius: 10px;
+	color: var(--banco-brand);
+	display: inline-flex;
+	flex: none;
+	height: 36px;
+	justify-content: center;
+	width: 36px;
+}
+
+.banco-card__icon .banco-icon {
+	height: 20px;
+	width: 20px;
+}
+
+.banco-card__heading {
+	flex: 1;
+	min-width: 0;
+}
+
+.banco-card__title {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 15px;
+	font-weight: 600;
+	gap: 8px;
+	line-height: 22px;
+	margin: 0;
+}
+
+.banco-card__icon + .banco-card__heading .banco-card__title {
+	line-height: 20px;
+}
+
+.banco-card__subtitle {
+	color: var(--banco-muted);
+	margin: 2px 0 0;
+	max-width: 80ch;
+	text-wrap: pretty;
+}
+
+.banco-card__actions {
+	align-items: center;
+	display: flex;
+	flex: none;
+	gap: 8px;
+}
+
+.banco-card__body {
+	padding: 18px var(--banco-pad) var(--banco-pad);
+}
+
+.banco-card__head.is-divided + .banco-card__body {
+	padding-top: 20px;
+}
+
+.banco-card__body.is-flush {
+	padding: 16px 0 0;
+}
+
+.banco-card__head.is-divided + .banco-card__body.is-flush,
+.banco-card > .banco-card__body.is-flush:first-child {
+	padding-top: 0;
+}
+
+.banco-card__foot {
+	align-items: center;
+	background: var(--banco-head);
+	border-top: 1px solid var(--banco-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	padding: 14px var(--banco-pad);
+}
+
+.banco-card__foot-note {
+	color: var(--banco-muted);
+	font-size: 13px;
+	margin-right: auto;
+}
+
+/* The one card that asks for a decision: tinted with the brand. */
+
+.banco-card--attention {
+	background: color-mix(in srgb, var(--banco-brand-soft) 55%, #fff);
+	border-color: color-mix(in srgb, var(--banco-brand) 30%, var(--banco-line));
+}
+
+.banco-card--attention .banco-card__icon {
+	background: var(--banco-card);
+}

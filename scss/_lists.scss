@@ -1,0 +1,206 @@
+/* Lists --------------------------------------------------------------------- */
+
+.banco-mini-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.banco-mini-list li {
+	border-top: 1px solid var(--banco-line);
+	margin: 0;
+}
+
+.banco-card__head.is-divided + .banco-card__body .banco-mini-list li:first-child,
+.banco-card > .banco-card__body.is-flush:first-child .banco-mini-list li:first-child {
+	border-top: 0;
+}
+
+.banco-mini-list a,
+.banco-mini-list__row {
+	align-items: flex-start;
+	color: inherit;
+	display: flex;
+	gap: 12px;
+	padding: 14px var(--banco-pad);
+	text-decoration: none;
+}
+
+.banco-mini-list a:hover {
+	background: var(--banco-head);
+}
+
+.banco-mini-list a:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: -2px;
+}
+
+.banco-mini-list__main {
+	flex: 1;
+	min-width: 0;
+}
+
+.banco-mini-list__title {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	font-weight: 500;
+	gap: 8px;
+}
+
+.banco-mini-list__text {
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	color: var(--banco-ink);
+	display: -webkit-box;
+	margin: 2px 0 0;
+	overflow: hidden;
+}
+
+.banco-mini-list__meta {
+	color: var(--banco-muted);
+	display: block;
+	font-size: 13px;
+	margin-top: 2px;
+}
+
+.banco-mini-list__chevron {
+	align-self: center;
+	color: var(--banco-faint);
+}
+
+.banco-timeline {
+	list-style: none;
+	margin: 0;
+	padding: 6px 0 8px;
+}
+
+.banco-timeline li {
+	margin: 0;
+	padding: 12px var(--banco-pad) 12px calc(var(--banco-pad) + 28px);
+	position: relative;
+}
+
+/* The rail and its dots. */
+
+.banco-timeline li::before {
+	background: var(--banco-line);
+	bottom: 0;
+	content: "";
+	left: calc(var(--banco-pad) + 7px);
+	position: absolute;
+	top: 0;
+	width: 2px;
+}
+
+.banco-timeline li:first-child::before {
+	top: 20px;
+}
+
+.banco-timeline li:last-child::before {
+	bottom: auto;
+	height: 20px;
+}
+
+.banco-timeline li::after {
+	background: var(--banco-card);
+	border: 2px solid var(--banco-brand);
+	border-radius: 50%;
+	box-sizing: border-box;
+	content: "";
+	height: 16px;
+	left: var(--banco-pad);
+	position: absolute;
+	top: 14px;
+	width: 16px;
+}
+
+.banco-timeline li.is-note::after {
+	border-color: var(--banco-amber);
+}
+
+.banco-timeline li.is-event::after {
+	background: var(--banco-line-strong);
+	border-color: var(--banco-card);
+}
+
+.banco-timeline__head {
+	align-items: baseline;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+}
+
+.banco-timeline__when {
+	color: var(--banco-faint);
+	font-size: 13px;
+}
+
+.banco-timeline__body {
+	background: var(--banco-soft);
+	border: 1px solid var(--banco-line);
+	border-radius: 10px;
+	margin-top: 8px;
+	overflow-wrap: anywhere;
+	padding: 10px 14px;
+	white-space: pre-line;
+}
+
+.banco-timeline__subject {
+	font-weight: 600;
+	margin: 0 0 4px;
+}
+
+.banco-timeline li.is-note .banco-timeline__body {
+	background: var(--banco-note);
+	border-color: color-mix(in srgb, var(--banco-amber) 22%, #fff);
+}
+
+.banco-details {
+	display: grid;
+	gap: 18px 24px;
+	grid-template-columns: repeat(var(--banco-details-cols, 2), minmax(0, 1fr));
+	margin: 0;
+}
+
+.banco-details > div {
+	min-width: 0;
+}
+
+.banco-details dt {
+	color: var(--banco-muted);
+	font-size: 12.5px;
+	font-weight: 500;
+	margin-bottom: 3px;
+}
+
+.banco-details dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.banco-details.is-rows {
+	gap: 0;
+	grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.banco-details.is-rows > div {
+	display: contents;
+}
+
+.banco-details.is-rows dt,
+.banco-details.is-rows dd {
+	border-top: 1px solid var(--banco-line);
+	margin: 0;
+	padding: 11px 0;
+}
+
+.banco-details.is-rows dt {
+	font-size: 13px;
+	padding-right: 24px;
+}
+
+.banco-details.is-rows > div:first-child dt,
+.banco-details.is-rows > div:first-child dd {
+	border-top: 0;
+}

@@ -1,0 +1,113 @@
+/* Callout: something to know, inside the content ------------------------------ */
+
+.banco-callout {
+	--tone: var(--banco-blue);
+	--tone-soft: var(--banco-blue-soft);
+	background: var(--tone-soft);
+	border: 1px solid color-mix(in srgb, var(--tone) 22%, #fff);
+	border-radius: 10px;
+	display: flex;
+	gap: 12px;
+	padding: 14px 16px;
+}
+
+.banco-callout.is-success {
+	--tone: var(--banco-green);
+	--tone-soft: var(--banco-green-soft);
+}
+
+.banco-callout.is-warning {
+	--tone: var(--banco-amber);
+	--tone-soft: var(--banco-amber-soft);
+}
+
+.banco-callout.is-error {
+	--tone: var(--banco-red);
+	--tone-soft: var(--banco-red-soft);
+}
+
+.banco-callout.is-brand {
+	--tone: var(--banco-brand);
+	--tone-soft: var(--banco-brand-soft);
+}
+
+.banco-callout__icon {
+	color: var(--tone);
+	flex: none;
+	padding-top: 1px;
+}
+
+.banco-callout__main {
+	flex: 1;
+	min-width: 0;
+}
+
+.banco-callout__title {
+	font-weight: 600;
+	margin: 0 0 2px;
+}
+
+.banco-callout__text {
+	margin: 0;
+}
+
+.banco-callout__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+/* Notice under the header (WordPress's Notice, drawn as a callout). */
+
+.banco-notice {
+	--tone: var(--banco-blue);
+	--tone-soft: var(--banco-blue-soft);
+	align-items: center;
+	background: var(--banco-card);
+	border: 1px solid var(--banco-line);
+	border-radius: 10px;
+	box-shadow: var(--banco-shadow-xs);
+	display: flex;
+	gap: 12px;
+	padding: 10px 10px 10px 14px;
+}
+
+.banco-notice.is-success {
+	--tone: var(--banco-green);
+	--tone-soft: var(--banco-green-soft);
+}
+
+.banco-notice.is-warning {
+	--tone: var(--banco-amber);
+	--tone-soft: var(--banco-amber-soft);
+}
+
+.banco-notice.is-error {
+	--tone: var(--banco-red);
+	--tone-soft: var(--banco-red-soft);
+	border-color: color-mix(in srgb, var(--banco-red) 30%, #fff);
+}
+
+.banco-notice__icon {
+	align-items: center;
+	background: var(--tone-soft);
+	border-radius: 8px;
+	color: var(--tone);
+	display: inline-flex;
+	flex: none;
+	height: 28px;
+	justify-content: center;
+	width: 28px;
+}
+
+.banco-notice__icon .banco-icon {
+	height: 18px;
+	width: 18px;
+}
+
+.banco-notice__text {
+	flex: 1;
+	margin: 0;
+	min-width: 0;
+}

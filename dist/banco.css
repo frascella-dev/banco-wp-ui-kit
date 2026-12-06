@@ -1,0 +1,3042 @@
+@charset "UTF-8";
+/*
+ * Banco — the admin UI kit of the frascella.dev WordPress plugins.
+ *
+ * In a plugin's SCSS:
+ *
+ *     @use '@frascella-dev/banco-wp-ui-kit/scss/banco';
+ *     body.firma-screen { --banco-brand: #2b36e8; --banco-brand-soft: #eceefe; }
+ *
+ * The page: <body class="banco-screen firma-screen">, <div class="wrap banco-wrap">, and the
+ * React root (mount() gives it .banco-app). Every rule is scoped to those classes, so nothing
+ * leaks into the rest of the admin.
+ */
+/* Tokens ------------------------------------------------------------------- */
+:where(.banco-screen) {
+  --banco-ink: #1e1e1e;
+  --banco-muted: #5f6368;
+  --banco-faint: #646970;
+  --banco-line: #e2e4e7;
+  --banco-line-strong: #c9ccd1;
+  --banco-soft: #f6f7f9;
+  --banco-head: #f9fafb;
+  --banco-card: #fff;
+  --banco-canvas: #f3f4f6;
+  --banco-track: #e9ebee;
+  --banco-track-soft: #eef0f2;
+  --banco-badge-ink: #50575e;
+  --banco-field-border: #8c8f94;
+  --banco-field-hover: #50575e;
+  --banco-grid: #eceef0;
+  --banco-grid-base: #d5d8dc;
+  --banco-crosshair: #c3c7cc;
+  --banco-note: #fffbeb;
+  --banco-green: #107a3d;
+  --banco-green-soft: #e6f4ea;
+  --banco-amber: #8a5a00;
+  --banco-amber-soft: #fff4d6;
+  --banco-red: #b32d2e;
+  --banco-red-soft: #fcebea;
+  --banco-blue: #2271b1;
+  --banco-blue-soft: #eaf2fa;
+  --banco-brand: #4f3bd6;
+  --banco-brand-soft: #efecff;
+  --banco-series-2: #257de0;
+  --banco-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --banco-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --banco-shadow-md: 0 6px 16px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04);
+  --banco-shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.16), 0 4px 10px rgba(16, 24, 40, 0.06);
+  --banco-radius: 12px;
+  --banco-gutter: 32px;
+  --banco-pad: 24px;
+  --banco-sticky: 52px;
+  /* Derived from the brand, so no plugin can copy a sibling's by mistake again. */
+  --banco-brand-hover: color-mix(in srgb, var(--banco-brand) 86%, #000);
+  --banco-brand-active: color-mix(in srgb, var(--banco-brand) 74%, #000);
+  --banco-ring: 0 0 0 3px color-mix(in srgb, var(--banco-brand) 22%, transparent);
+  --banco-ring-error: 0 0 0 3px color-mix(in srgb, var(--banco-red) 20%, transparent);
+  /* WordPress's own components read this: their accents follow the plugin too. */
+  --wp-components-color-accent: var(--banco-brand);
+  --wp-components-color-accent-darker-10: var(--banco-brand-hover);
+  --wp-components-color-accent-darker-20: var(--banco-brand-active);
+}
+
+@media (max-width: 782px) {
+  :where(.banco-screen) {
+    --banco-gutter: 12px;
+    --banco-pad: 16px;
+  }
+}
+/* The page and WordPress ------------------------------------------------------ */
+.banco-screen {
+  background: var(--banco-canvas);
+}
+
+.banco-screen #wpcontent {
+  padding-left: 0;
+}
+
+/*
+ * The page never scrolls sideways: whatever is wide scrolls inside its own box (tables,
+ * filters, tabs, sections). `clip` is the safety net: unlike `hidden` it makes no scroll
+ * container, so position: sticky keeps working.
+ */
+.banco-screen #wpbody-content {
+  overflow-x: clip;
+  padding-bottom: 48px;
+}
+
+.banco-screen #wpbody-content > .notice,
+.banco-screen #wpbody-content > .update-nag {
+  margin: 16px var(--banco-gutter) 0;
+}
+
+.banco-wrap {
+  margin: 0;
+}
+
+.banco-app {
+  color: var(--banco-ink);
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.banco-app > :not(.banco-header):not(.banco-notice):not(.components-notice) {
+  margin-left: var(--banco-gutter);
+  margin-right: var(--banco-gutter);
+}
+
+.banco-app > .banco-notice {
+  margin: 0 var(--banco-gutter) 20px;
+}
+
+.banco-app code {
+  background: var(--banco-track-soft);
+  border-radius: 5px;
+  font-size: 12.5px;
+  padding: 2px 6px;
+}
+
+.banco-app svg.banco-icon {
+  display: block;
+  fill: none;
+  flex: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+/* Banco's icons are lines, also where WordPress fills every SVG (buttons, menu items, popovers). */
+svg.banco-icon,
+.components-button svg.banco-icon,
+.components-menu-item__button svg.banco-icon {
+  fill: none;
+  flex: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+/*
+ * What WordPress portals to <body> (a Modal) gets its own .banco-app, so its buttons and fields
+ * look the same as on the page; without the page gutters.
+ */
+.banco-app.banco-portal > :not(.banco-header):not(.banco-notice):not(.components-notice) {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Header -------------------------------------------------------------------- */
+.banco-header {
+  background: var(--banco-card);
+  border-bottom: 1px solid var(--banco-line);
+  margin-bottom: 28px;
+  padding: 22px var(--banco-gutter) 0;
+}
+
+.banco-header.is-solo {
+  padding-bottom: 22px;
+}
+
+.banco-header__top {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.banco-header__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.banco-brand {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+}
+
+.banco-brand img {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(18, 21, 15, 0.22);
+  display: block;
+  flex: none;
+  height: 44px;
+  width: 44px;
+}
+
+.banco-brand > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.banco-brand__kicker {
+  color: var(--banco-muted);
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  line-height: 16px;
+}
+
+.banco-wrap .banco-brand__title,
+.banco-brand__title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 28px;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.banco-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 18px 0 0 -12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.banco-tab {
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  color: var(--banco-muted);
+  display: inline-flex;
+  font-weight: 500;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  text-decoration: none;
+  transition: color 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+
+.banco-tab:hover {
+  border-bottom-color: var(--banco-line-strong);
+  color: var(--banco-ink);
+}
+
+.banco-tab:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/* The ring only from the keyboard: a click leaves the underline alone. */
+.banco-tab:focus-visible {
+  outline: 2px solid var(--banco-brand);
+  outline-offset: -2px;
+}
+
+.banco-tab.is-active {
+  border-bottom-color: var(--banco-brand);
+  color: var(--banco-ink);
+}
+
+.banco-tab__count {
+  background: var(--banco-track-soft);
+  border-radius: 999px;
+  color: var(--banco-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 18px;
+  min-width: 18px;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.banco-tab.is-active .banco-tab__count {
+  background: var(--banco-brand-soft);
+  color: var(--banco-brand);
+}
+
+/* Under the header: back link, save state ---------------------------------- */
+.banco-subbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  margin-top: -12px;
+}
+
+.banco-back {
+  align-items: center;
+  color: var(--banco-muted);
+  display: inline-flex;
+  font-weight: 500;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.banco-back:hover {
+  color: var(--banco-ink);
+}
+
+.banco-unsaved {
+  align-items: center;
+  color: var(--banco-amber);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.banco-unsaved::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 6px;
+  width: 6px;
+}
+
+.banco-save-state {
+  align-self: center;
+  color: var(--banco-muted);
+  font-size: 13px;
+  margin-left: auto;
+}
+
+/* Buttons --------------------------------------------------------------------
+   WordPress's Button, drawn by Banco: 40px, 8px corners, the plugin's colour for the
+   primary. Specificity beats WordPress's own :hover:not(:disabled) rules. */
+.banco-app .components-button {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+  box-sizing: border-box;
+  color: var(--banco-ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 8px;
+  height: 40px;
+  justify-content: center;
+  line-height: 20px;
+  outline: 0;
+  padding: 0 16px;
+  text-decoration: none;
+  transition: background-color 0.12s, border-color 0.12s, box-shadow 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.banco-app .components-button .banco-icon {
+  height: 20px;
+  margin: 0 -2px;
+  width: 20px;
+}
+
+.banco-app .components-button:focus-visible:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+/* Primary: the one action of the view, in the plugin's colour. */
+.banco-app .components-button.is-primary {
+  background: var(--banco-brand);
+  border-color: var(--banco-brand);
+  box-shadow: var(--banco-shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.banco-app .components-button.is-primary:hover:not(:disabled) {
+  background: var(--banco-brand-hover);
+  border-color: var(--banco-brand-hover);
+  color: #fff;
+}
+
+.banco-app .components-button.is-primary:active:not(:disabled) {
+  background: var(--banco-brand-active);
+  border-color: var(--banco-brand-active);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.banco-app .components-button.is-primary:focus-visible:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+/* Secondary: white, a line, the ink. */
+.banco-app .components-button.is-secondary {
+  background: var(--banco-card);
+  border-color: var(--banco-line-strong);
+  box-shadow: var(--banco-shadow-xs);
+  color: var(--banco-ink);
+}
+
+.banco-app .components-button.is-secondary:hover:not(:disabled) {
+  background: var(--banco-soft);
+  border-color: #a7aaad;
+  color: var(--banco-ink);
+}
+
+.banco-app .components-button.is-secondary:active:not(:disabled) {
+  background: var(--banco-track-soft);
+}
+
+.banco-app .components-button.is-secondary:focus-visible:not(:disabled) {
+  border-color: var(--banco-brand);
+  box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+/* Tertiary: no box until you point at it. */
+.banco-app .components-button.is-tertiary {
+  color: var(--banco-ink);
+}
+
+.banco-app .components-button.is-tertiary:hover:not(:disabled) {
+  background: rgba(30, 30, 30, 0.06);
+  color: var(--banco-ink);
+}
+
+.banco-app .components-button.is-tertiary:active:not(:disabled) {
+  background: rgba(30, 30, 30, 0.1);
+}
+
+/* Link: inside a sentence. */
+.banco-app .components-button.is-link {
+  border: 0;
+  color: var(--banco-brand);
+  height: auto;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--banco-brand) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.banco-app .components-button.is-link:hover:not(:disabled) {
+  color: var(--banco-brand-hover);
+  text-decoration-color: currentColor;
+}
+
+/* Destructive. */
+.banco-app .components-button.is-destructive {
+  color: var(--banco-red);
+}
+
+.banco-app .components-button.is-primary.is-destructive {
+  background: var(--banco-red);
+  border-color: var(--banco-red);
+  color: #fff;
+}
+
+.banco-app .components-button.is-primary.is-destructive:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--banco-red) 86%, #000);
+  border-color: color-mix(in srgb, var(--banco-red) 86%, #000);
+}
+
+.banco-app .components-button.is-secondary.is-destructive {
+  border-color: color-mix(in srgb, var(--banco-red) 35%, #fff);
+  color: var(--banco-red);
+}
+
+.banco-app .components-button.is-secondary.is-destructive:hover:not(:disabled),
+.banco-app .components-button.is-tertiary.is-destructive:hover:not(:disabled) {
+  background: var(--banco-red-soft);
+  color: var(--banco-red);
+}
+
+.banco-app .components-button.is-destructive:focus-visible:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-red);
+}
+
+/* Sizes. */
+.banco-app .components-button.is-compact {
+  font-size: 13px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+}
+
+.banco-app .components-button.is-compact .banco-icon {
+  height: 18px;
+  width: 18px;
+}
+
+.banco-app .components-button.is-small {
+  border-radius: 6px;
+  font-size: 13px;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+}
+
+.banco-app .components-button.is-small .banco-icon {
+  height: 16px;
+  width: 16px;
+}
+
+/* Icon only: a square. */
+.banco-app .components-button.has-icon:not(.has-text) {
+  padding: 0;
+  width: 40px;
+}
+
+.banco-app .components-button.has-icon.is-compact:not(.has-text) {
+  width: 32px;
+}
+
+.banco-app .components-button.has-icon.is-small:not(.has-text) {
+  width: 28px;
+}
+
+.banco-app .components-button:disabled,
+.banco-app .components-button[aria-disabled=true] {
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.banco-app .components-button.is-busy {
+  cursor: progress;
+}
+
+.banco-app .components-button .components-spinner {
+  border-color: currentColor;
+  border-top-color: transparent;
+  height: 16px;
+  margin: 0;
+  opacity: 0.85;
+  width: 16px;
+}
+
+/* Cards --------------------------------------------------------------------- */
+.banco-card {
+  background: var(--banco-card);
+  border: 1px solid var(--banco-line);
+  border-radius: var(--banco-radius);
+  box-shadow: var(--banco-shadow-xs);
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+/* Edge-to-edge content (tables, lists) and footers keep to the rounded corners. */
+.banco-card.has-flush,
+.banco-card.has-foot {
+  overflow: clip;
+}
+
+a.banco-card {
+  color: inherit;
+  display: block;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+a.banco-card:hover {
+  border-color: var(--banco-line-strong);
+  box-shadow: var(--banco-shadow-md);
+}
+
+a.banco-card:focus-visible {
+  outline: 2px solid var(--banco-brand);
+  outline-offset: 2px;
+}
+
+.banco-card__head {
+  align-items: flex-start;
+  display: flex;
+  gap: 14px;
+  padding: 20px var(--banco-pad) 0;
+}
+
+.banco-card__head:last-child {
+  padding-bottom: 20px;
+}
+
+.banco-card__head.is-divided {
+  border-bottom: 1px solid var(--banco-line);
+  padding-bottom: 16px;
+}
+
+.banco-card__icon {
+  align-items: center;
+  background: var(--banco-brand-soft);
+  border-radius: 10px;
+  color: var(--banco-brand);
+  display: inline-flex;
+  flex: none;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.banco-card__icon .banco-icon {
+  height: 20px;
+  width: 20px;
+}
+
+.banco-card__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.banco-card__title {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 8px;
+  line-height: 22px;
+  margin: 0;
+}
+
+.banco-card__icon + .banco-card__heading .banco-card__title {
+  line-height: 20px;
+}
+
+.banco-card__subtitle {
+  color: var(--banco-muted);
+  margin: 2px 0 0;
+  max-width: 80ch;
+  text-wrap: pretty;
+}
+
+.banco-card__actions {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.banco-card__body {
+  padding: 18px var(--banco-pad) var(--banco-pad);
+}
+
+.banco-card__head.is-divided + .banco-card__body {
+  padding-top: 20px;
+}
+
+.banco-card__body.is-flush {
+  padding: 16px 0 0;
+}
+
+.banco-card__head.is-divided + .banco-card__body.is-flush,
+.banco-card > .banco-card__body.is-flush:first-child {
+  padding-top: 0;
+}
+
+.banco-card__foot {
+  align-items: center;
+  background: var(--banco-head);
+  border-top: 1px solid var(--banco-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 14px var(--banco-pad);
+}
+
+.banco-card__foot-note {
+  color: var(--banco-muted);
+  font-size: 13px;
+  margin-right: auto;
+}
+
+/* The one card that asks for a decision: tinted with the brand. */
+.banco-card--attention {
+  background: color-mix(in srgb, var(--banco-brand-soft) 55%, #fff);
+  border-color: color-mix(in srgb, var(--banco-brand) 30%, var(--banco-line));
+}
+
+.banco-card--attention .banco-card__icon {
+  background: var(--banco-card);
+}
+
+/* Grids --------------------------------------------------------------------- */
+.banco-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.banco-dashboard {
+  align-items: stretch;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.banco-grid > .banco-card,
+.banco-dashboard > .banco-card {
+  margin: 0;
+}
+
+.banco-dashboard__wide {
+  grid-column: span 2;
+}
+
+.banco-dashboard__tall {
+  grid-row: span 2;
+}
+
+.banco-dashboard__full {
+  grid-column: 1/-1;
+}
+
+@media (max-width: 1100px) {
+  .banco-grid,
+  .banco-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .banco-dashboard__wide,
+  .banco-dashboard__full {
+    grid-column: auto;
+  }
+  .banco-dashboard__tall {
+    grid-row: auto;
+  }
+}
+/* Big numbers --------------------------------------------------------------- */
+.banco-stat {
+  background: var(--banco-card);
+  border: 1px solid var(--banco-line);
+  border-radius: var(--banco-radius);
+  box-shadow: var(--banco-shadow-xs);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 20px var(--banco-pad) 22px;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+a.banco-stat:hover,
+a.banco-stat:focus {
+  border-color: var(--banco-line-strong);
+  box-shadow: var(--banco-shadow-md);
+  color: inherit;
+}
+
+a.banco-stat:focus-visible {
+  outline: 2px solid var(--banco-brand);
+  outline-offset: 2px;
+}
+
+.banco-stat__top {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+.banco-stat__label {
+  color: var(--banco-muted);
+  font-weight: 500;
+}
+
+.banco-stat__icon {
+  align-items: center;
+  background: var(--banco-brand-soft);
+  border-radius: 9px;
+  color: var(--banco-brand);
+  display: inline-flex;
+  flex: none;
+  height: 32px;
+  justify-content: center;
+  margin: -4px 0;
+  width: 32px;
+}
+
+.banco-stat__icon .banco-icon {
+  height: 18px;
+  width: 18px;
+}
+
+.banco-stat__row {
+  align-items: flex-end;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.banco-stat__value {
+  font-size: 38px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.banco-stat__note {
+  align-items: center;
+  color: var(--banco-faint);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.banco-spark {
+  display: block;
+  flex: none;
+  height: 36px;
+  overflow: visible;
+  width: 104px;
+}
+
+.banco-spark__line {
+  fill: none;
+  stroke: var(--banco-brand);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.banco-spark__area {
+  fill: var(--banco-brand);
+  fill-opacity: 0.1;
+}
+
+.banco-trend {
+  align-items: center;
+  background: var(--banco-track-soft);
+  border-radius: 999px;
+  color: var(--banco-badge-ink);
+  display: inline-flex;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  gap: 2px;
+  height: 22px;
+  padding: 0 8px 0 5px;
+}
+
+.banco-trend .banco-icon {
+  height: 14px;
+  stroke-width: 2.25;
+  width: 14px;
+}
+
+.banco-trend.is-good {
+  background: var(--banco-green-soft);
+  color: var(--banco-green);
+}
+
+.banco-trend.is-bad {
+  background: var(--banco-red-soft);
+  color: var(--banco-red);
+}
+
+/* The one number that matters most: the kit's gradient (dark, brand, light), derived. */
+.banco-stat.is-accent {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--banco-brand) 45%, #000) 0%, var(--banco-brand) 60%, color-mix(in srgb, var(--banco-brand) 75%, #fff) 100%);
+  border-color: transparent;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--banco-brand) 24%, transparent);
+  color: #fff;
+}
+
+.banco-stat.is-accent .banco-stat__label,
+.banco-stat.is-accent .banco-stat__note {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.banco-stat.is-accent .banco-stat__icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.banco-stat.is-accent .banco-trend {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.banco-stat.is-accent .banco-spark__line {
+  stroke: #fff;
+}
+
+.banco-stat.is-accent .banco-spark__area {
+  fill: #fff;
+  fill-opacity: 0.14;
+}
+
+a.banco-stat.is-accent:hover,
+a.banco-stat.is-accent:focus {
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--banco-brand) 32%, transparent);
+  color: #fff;
+}
+
+.banco-kpis {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.banco-kpis .banco-stat {
+  padding: 18px 20px 20px;
+}
+
+.banco-kpis .banco-stat__value {
+  font-size: 30px;
+}
+
+@media (max-width: 1100px) {
+  .banco-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Badges, tags, dots, avatars --------------------------------------------------- */
+.banco-badge,
+.banco-status-badge {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 500;
+  gap: 6px;
+  height: 22px;
+  line-height: 1;
+  padding: 0 9px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.banco-badge {
+  background: var(--banco-track-soft);
+  color: var(--banco-badge-ink);
+}
+
+.banco-badge.has-dot,
+.banco-status-badge.has-dot {
+  padding-left: 8px;
+}
+
+.banco-badge__dot {
+  background: currentColor;
+  border-radius: 50%;
+  flex: none;
+  height: 6px;
+  width: 6px;
+}
+
+.banco-badge.is-good {
+  background: var(--banco-green-soft);
+  color: var(--banco-green);
+}
+
+.banco-badge.is-warn {
+  background: var(--banco-amber-soft);
+  color: var(--banco-amber);
+}
+
+.banco-badge.is-bad {
+  background: var(--banco-red-soft);
+  color: var(--banco-red);
+}
+
+.banco-badge.is-info {
+  background: var(--banco-blue-soft);
+  color: var(--banco-blue);
+}
+
+.banco-badge.is-brand {
+  background: var(--banco-brand-soft);
+  color: var(--banco-brand);
+}
+
+/* A status with a colour of its own (Agenda's statuses, chosen per site): --status. */
+.banco-status-badge {
+  background: color-mix(in srgb, var(--status, #50575e) 12%, #fff);
+  color: color-mix(in srgb, var(--status, #50575e) 82%, #000);
+}
+
+.banco-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.banco-tag {
+  align-items: center;
+  background: var(--banco-card);
+  border: 1px solid var(--banco-line-strong);
+  border-radius: 6px;
+  color: var(--banco-ink);
+  display: inline-flex;
+  font-size: 12.5px;
+  gap: 2px;
+  height: 24px;
+  padding: 0 8px;
+}
+
+.banco-tag.is-removable {
+  padding-inline-end: 2px;
+}
+
+.banco-app .banco-tag .components-button {
+  border: 0;
+  border-radius: 4px;
+  color: var(--banco-muted);
+  height: 20px;
+  padding: 0;
+  width: 20px;
+}
+
+.banco-app .banco-tag .components-button .banco-icon {
+  height: 14px;
+  width: 14px;
+}
+
+.banco-dot {
+  background: var(--banco-green);
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+  height: 8px;
+  width: 8px;
+}
+
+.banco-dot.is-off {
+  background: var(--banco-faint);
+}
+
+.banco-dot.is-warn {
+  background: var(--banco-amber);
+}
+
+.banco-dot.is-bad {
+  background: var(--banco-red);
+}
+
+.banco-dot.is-brand {
+  background: var(--banco-brand);
+}
+
+.banco-dot.is-live {
+  box-shadow: 0 0 0 3px var(--banco-green-soft);
+}
+
+.banco-avatar {
+  align-items: center;
+  background: var(--avatar-bg, var(--banco-track-soft));
+  border-radius: 50%;
+  color: var(--avatar-ink, var(--banco-badge-ink));
+  display: inline-flex;
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  height: 32px;
+  justify-content: center;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  width: 32px;
+}
+
+.banco-avatar img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.banco-avatar.is-small {
+  font-size: 10.5px;
+  height: 24px;
+  width: 24px;
+}
+
+.banco-avatar.is-large {
+  font-size: 15px;
+  height: 44px;
+  width: 44px;
+}
+
+/* Lists --------------------------------------------------------------------- */
+.banco-mini-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.banco-mini-list li {
+  border-top: 1px solid var(--banco-line);
+  margin: 0;
+}
+
+.banco-card__head.is-divided + .banco-card__body .banco-mini-list li:first-child,
+.banco-card > .banco-card__body.is-flush:first-child .banco-mini-list li:first-child {
+  border-top: 0;
+}
+
+.banco-mini-list a,
+.banco-mini-list__row {
+  align-items: flex-start;
+  color: inherit;
+  display: flex;
+  gap: 12px;
+  padding: 14px var(--banco-pad);
+  text-decoration: none;
+}
+
+.banco-mini-list a:hover {
+  background: var(--banco-head);
+}
+
+.banco-mini-list a:focus-visible {
+  outline: 2px solid var(--banco-brand);
+  outline-offset: -2px;
+}
+
+.banco-mini-list__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.banco-mini-list__title {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-weight: 500;
+  gap: 8px;
+}
+
+.banco-mini-list__text {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--banco-ink);
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+}
+
+.banco-mini-list__meta {
+  color: var(--banco-muted);
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.banco-mini-list__chevron {
+  align-self: center;
+  color: var(--banco-faint);
+}
+
+.banco-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 8px;
+}
+
+.banco-timeline li {
+  margin: 0;
+  padding: 12px var(--banco-pad) 12px calc(var(--banco-pad) + 28px);
+  position: relative;
+}
+
+/* The rail and its dots. */
+.banco-timeline li::before {
+  background: var(--banco-line);
+  bottom: 0;
+  content: "";
+  left: calc(var(--banco-pad) + 7px);
+  position: absolute;
+  top: 0;
+  width: 2px;
+}
+
+.banco-timeline li:first-child::before {
+  top: 20px;
+}
+
+.banco-timeline li:last-child::before {
+  bottom: auto;
+  height: 20px;
+}
+
+.banco-timeline li::after {
+  background: var(--banco-card);
+  border: 2px solid var(--banco-brand);
+  border-radius: 50%;
+  box-sizing: border-box;
+  content: "";
+  height: 16px;
+  left: var(--banco-pad);
+  position: absolute;
+  top: 14px;
+  width: 16px;
+}
+
+.banco-timeline li.is-note::after {
+  border-color: var(--banco-amber);
+}
+
+.banco-timeline li.is-event::after {
+  background: var(--banco-line-strong);
+  border-color: var(--banco-card);
+}
+
+.banco-timeline__head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.banco-timeline__when {
+  color: var(--banco-faint);
+  font-size: 13px;
+}
+
+.banco-timeline__body {
+  background: var(--banco-soft);
+  border: 1px solid var(--banco-line);
+  border-radius: 10px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+  white-space: pre-line;
+}
+
+.banco-timeline__subject {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.banco-timeline li.is-note .banco-timeline__body {
+  background: var(--banco-note);
+  border-color: color-mix(in srgb, var(--banco-amber) 22%, #fff);
+}
+
+.banco-details {
+  display: grid;
+  gap: 18px 24px;
+  grid-template-columns: repeat(var(--banco-details-cols, 2), minmax(0, 1fr));
+  margin: 0;
+}
+
+.banco-details > div {
+  min-width: 0;
+}
+
+.banco-details dt {
+  color: var(--banco-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.banco-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.banco-details.is-rows {
+  gap: 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.banco-details.is-rows > div {
+  display: contents;
+}
+
+.banco-details.is-rows dt,
+.banco-details.is-rows dd {
+  border-top: 1px solid var(--banco-line);
+  margin: 0;
+  padding: 11px 0;
+}
+
+.banco-details.is-rows dt {
+  font-size: 13px;
+  padding-right: 24px;
+}
+
+.banco-details.is-rows > div:first-child dt,
+.banco-details.is-rows > div:first-child dd {
+  border-top: 0;
+}
+
+/* Tables -------------------------------------------------------------------- */
+/* The table scrolls inside its card, never the page. */
+.banco-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.banco-table-scroll:focus-visible {
+  outline: 2px solid var(--banco-brand);
+  outline-offset: -2px;
+}
+
+.banco-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.banco-table th {
+  background: var(--banco-head);
+  border-bottom: 1px solid var(--banco-line);
+  color: var(--banco-muted);
+  font-size: 12px;
+  font-weight: 600;
+  height: 40px;
+  letter-spacing: 0.01em;
+  padding: 0 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.banco-card__head + .banco-card__body.is-flush .banco-table th,
+.banco-toolbar + .banco-table-scroll .banco-table th,
+.banco-bulk + .banco-table-scroll .banco-table th {
+  border-top: 1px solid var(--banco-line);
+}
+
+.banco-table td {
+  border-bottom: 1px solid var(--banco-line);
+  line-height: 20px;
+  padding: 14px 16px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.banco-table th:first-child,
+.banco-table td:first-child {
+  padding-left: var(--banco-pad);
+}
+
+.banco-table th:last-child,
+.banco-table td:last-child {
+  padding-right: var(--banco-pad);
+}
+
+/* The main column takes the room and wraps; the others keep to one line. */
+.banco-table .is-main {
+  white-space: normal;
+  width: 100%;
+}
+
+.banco-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.banco-table tbody tr {
+  transition: background-color 0.1s;
+}
+
+.banco-table tbody tr:hover td {
+  background: var(--banco-head);
+}
+
+.banco-table tbody tr.is-selected td {
+  background: color-mix(in srgb, var(--banco-brand-soft) 60%, #fff);
+}
+
+.banco-table .is-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.banco-table .is-select {
+  padding-right: 0;
+  width: 1%;
+}
+
+.banco-table .is-actions {
+  text-align: right;
+  width: 1%;
+}
+
+.banco-table__actions {
+  align-items: center;
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.banco-table__entity {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+}
+
+.banco-table__entity > div {
+  min-width: 0;
+}
+
+.banco-table__primary {
+  color: var(--banco-ink);
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+a.banco-table__primary:hover {
+  color: var(--banco-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.banco-table__secondary {
+  color: var(--banco-faint);
+  display: block;
+  font-size: 13px;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+
+.banco-table__muted {
+  color: var(--banco-muted);
+}
+
+.banco-table__sort {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: 4px;
+  margin: 0 -4px;
+  padding: 2px 4px;
+}
+
+.banco-table__sort:hover,
+.banco-table th[aria-sort] {
+  color: var(--banco-ink);
+}
+
+.banco-table__sort:focus-visible {
+  outline: 2px solid var(--banco-brand);
+}
+
+.banco-table__sort .banco-icon {
+  height: 14px;
+  stroke-width: 2.25;
+  width: 14px;
+}
+
+.banco-table__sort .is-idle {
+  opacity: 0.35;
+}
+
+.banco-table.is-compact td {
+  padding-bottom: 9px;
+  padding-top: 9px;
+}
+
+.banco-table.is-busy tbody {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+.banco-table__empty td {
+  padding: 0;
+}
+
+@media (max-width: 782px) {
+  .banco-table th:nth-child(n+3):not(.is-actions),
+  .banco-table td:nth-child(n+3):not(.is-actions):not([colspan]) {
+    display: none;
+  }
+}
+/* Selection bar: what you can do with the rows you ticked. */
+.banco-bulk {
+  align-items: center;
+  background: color-mix(in srgb, var(--banco-brand-soft) 70%, #fff);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 16px 8px var(--banco-pad);
+}
+
+.banco-bulk__count {
+  color: var(--banco-brand);
+  font-weight: 600;
+  margin-right: auto;
+}
+
+/* Toolbar, filters, search -------------------------------------------------- */
+.banco-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+/* Inside a card, the toolbar is the card's top strip. */
+.banco-card .banco-toolbar {
+  margin: 0;
+  padding: 14px var(--banco-pad);
+}
+
+.banco-toolbar__side {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.banco-filters {
+  background: var(--banco-track-soft);
+  border-radius: 10px;
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 3px;
+  scrollbar-width: none;
+}
+
+.banco-filter {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: var(--banco-muted);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  gap: 6px;
+  height: 32px;
+  line-height: 1;
+  padding: 0 12px;
+  transition: background-color 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.banco-filter:hover {
+  color: var(--banco-ink);
+}
+
+.banco-filter:focus-visible {
+  outline: 2px solid var(--banco-brand);
+  outline-offset: -2px;
+}
+
+.banco-filter.is-active {
+  background: var(--banco-card);
+  box-shadow: var(--banco-shadow-sm);
+  color: var(--banco-ink);
+}
+
+.banco-filter__count {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 18px;
+  min-width: 18px;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.banco-filter.is-active .banco-filter__count {
+  background: var(--banco-brand-soft);
+  color: var(--banco-brand);
+}
+
+.banco-search {
+  max-width: 100%;
+  width: 300px;
+}
+
+/* Pager --------------------------------------------------------------------- */
+.banco-pager {
+  align-items: center;
+  border-top: 1px solid var(--banco-line);
+  color: var(--banco-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 12px var(--banco-pad);
+}
+
+.banco-pager strong {
+  color: var(--banco-ink);
+  font-weight: 600;
+}
+
+.banco-pager > div {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.banco-buttons {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.banco-card__body > .banco-buttons {
+  margin-top: 18px;
+}
+
+.banco-hint {
+  color: var(--banco-muted);
+  font-size: 13px;
+}
+
+/* Callout: something to know, inside the content ------------------------------ */
+.banco-callout {
+  --tone: var(--banco-blue);
+  --tone-soft: var(--banco-blue-soft);
+  background: var(--tone-soft);
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, #fff);
+  border-radius: 10px;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.banco-callout.is-success {
+  --tone: var(--banco-green);
+  --tone-soft: var(--banco-green-soft);
+}
+
+.banco-callout.is-warning {
+  --tone: var(--banco-amber);
+  --tone-soft: var(--banco-amber-soft);
+}
+
+.banco-callout.is-error {
+  --tone: var(--banco-red);
+  --tone-soft: var(--banco-red-soft);
+}
+
+.banco-callout.is-brand {
+  --tone: var(--banco-brand);
+  --tone-soft: var(--banco-brand-soft);
+}
+
+.banco-callout__icon {
+  color: var(--tone);
+  flex: none;
+  padding-top: 1px;
+}
+
+.banco-callout__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.banco-callout__title {
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.banco-callout__text {
+  margin: 0;
+}
+
+.banco-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Notice under the header (WordPress's Notice, drawn as a callout). */
+.banco-notice {
+  --tone: var(--banco-blue);
+  --tone-soft: var(--banco-blue-soft);
+  align-items: center;
+  background: var(--banco-card);
+  border: 1px solid var(--banco-line);
+  border-radius: 10px;
+  box-shadow: var(--banco-shadow-xs);
+  display: flex;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+}
+
+.banco-notice.is-success {
+  --tone: var(--banco-green);
+  --tone-soft: var(--banco-green-soft);
+}
+
+.banco-notice.is-warning {
+  --tone: var(--banco-amber);
+  --tone-soft: var(--banco-amber-soft);
+}
+
+.banco-notice.is-error {
+  --tone: var(--banco-red);
+  --tone-soft: var(--banco-red-soft);
+  border-color: color-mix(in srgb, var(--banco-red) 30%, #fff);
+}
+
+.banco-notice__icon {
+  align-items: center;
+  background: var(--tone-soft);
+  border-radius: 8px;
+  color: var(--tone);
+  display: inline-flex;
+  flex: none;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.banco-notice__icon .banco-icon {
+  height: 18px;
+  width: 18px;
+}
+
+.banco-notice__text {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Snackbar: «Salvato», for a few seconds ------------------------------------- */
+.banco-snackbar,
+.banco-screen .components-snackbar {
+  align-items: center;
+  background: #1e1e1e;
+  border-radius: 10px;
+  box-shadow: var(--banco-shadow-lg);
+  color: #fff;
+  display: inline-flex;
+  font-size: 14px;
+  gap: 12px;
+  max-width: 480px;
+  min-height: 44px;
+  padding: 6px 6px 6px 16px;
+}
+
+.banco-snackbar__icon {
+  color: #7ad49a;
+}
+
+.banco-snackbar__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.banco-app .banco-snackbar .components-button {
+  color: #fff;
+}
+
+.banco-app .banco-snackbar .components-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.banco-app .banco-snackbar .components-button.is-link {
+  font-weight: 600;
+  padding: 0 8px;
+  text-decoration: none;
+}
+
+/* Menu: the actions behind a «⋯» ---------------------------------------------- */
+.banco-menu {
+  background: var(--banco-card);
+  border: 1px solid var(--banco-line);
+  border-radius: 10px;
+  box-shadow: var(--banco-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 200px;
+  padding: 6px;
+}
+
+.banco-menu__item {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--banco-ink);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: 14px;
+  gap: 10px;
+  height: 36px;
+  padding: 0 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.banco-menu__item .banco-icon {
+  color: var(--banco-muted);
+  height: 18px;
+  width: 18px;
+}
+
+.banco-menu__item:hover,
+.banco-menu__item:focus-visible {
+  background: var(--banco-soft);
+  outline: 0;
+}
+
+.banco-menu__item.is-destructive,
+.banco-menu__item.is-destructive .banco-icon {
+  color: var(--banco-red);
+}
+
+.banco-menu__item.is-destructive:hover {
+  background: var(--banco-red-soft);
+}
+
+.banco-menu__hint {
+  color: var(--banco-faint);
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.banco-menu__sep {
+  background: var(--banco-line);
+  height: 1px;
+  margin: 5px -6px;
+}
+
+.banco-menu-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* WordPress's DropdownMenu, drawn the same. */
+.banco-screen .components-dropdown-menu__menu {
+  padding: 6px;
+}
+
+.banco-screen .components-popover:not(.is-unstyled) .components-popover__content {
+  border-radius: 10px;
+  box-shadow: var(--banco-shadow-lg);
+  outline: 1px solid var(--banco-line);
+}
+
+.banco-screen .components-dropdown-menu__menu .components-menu-item__button {
+  border-radius: 6px;
+  min-height: 36px;
+}
+
+/* Modal ---------------------------------------------------------------------- */
+.banco-screen .components-modal__frame {
+  border-radius: 14px;
+  box-shadow: var(--banco-shadow-lg);
+}
+
+.banco-modal-lead {
+  color: var(--banco-muted);
+  font-size: 14.5px;
+  margin: 0;
+}
+
+.banco-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.banco-modal__icon {
+  align-items: center;
+  background: var(--banco-brand-soft);
+  border-radius: 12px;
+  color: var(--banco-brand);
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  margin-bottom: 14px;
+  width: 44px;
+}
+
+.banco-modal__icon.is-destructive {
+  background: var(--banco-red-soft);
+  color: var(--banco-red);
+}
+
+/* Settings: sections on the side -------------------------------------------- */
+.banco-settings {
+  align-items: start;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 208px minmax(0, 1fr);
+}
+
+.banco-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: var(--banco-sticky);
+}
+
+.banco-side__item {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--banco-muted);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-weight: 500;
+  gap: 10px;
+  height: 38px;
+  padding: 0 12px;
+  text-align: left;
+  transition: background-color 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.banco-side__item .banco-icon {
+  height: 18px;
+  width: 18px;
+}
+
+.banco-side__item:hover {
+  background: var(--banco-track);
+  color: var(--banco-ink);
+}
+
+.banco-side__item:focus-visible {
+  outline: 2px solid var(--banco-brand);
+}
+
+.banco-side__item.is-active {
+  background: var(--banco-card);
+  box-shadow: var(--banco-shadow-sm);
+  color: var(--banco-brand);
+}
+
+.banco-settings__main {
+  max-width: 880px;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .banco-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .banco-side {
+    flex-direction: row;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    position: static;
+  }
+}
+/* Steps ---------------------------------------------------------------------- */
+.banco-steps {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.banco-step {
+  align-items: center;
+  color: var(--banco-muted);
+  display: flex;
+  font-weight: 500;
+  gap: 10px;
+  margin: 0;
+}
+
+.banco-step__n {
+  align-items: center;
+  background: var(--banco-card);
+  border: 1.5px solid var(--banco-line-strong);
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.banco-step__n .banco-icon {
+  height: 16px;
+  stroke-width: 2.5;
+  width: 16px;
+}
+
+.banco-step.is-current {
+  color: var(--banco-ink);
+}
+
+.banco-step.is-current .banco-step__n {
+  border-color: var(--banco-brand);
+  box-shadow: 0 0 0 4px var(--banco-brand-soft);
+  color: var(--banco-brand);
+}
+
+.banco-step.is-done {
+  color: var(--banco-ink);
+}
+
+.banco-step.is-done .banco-step__n {
+  background: var(--banco-brand);
+  border-color: var(--banco-brand);
+  color: #fff;
+}
+
+.banco-step__sep {
+  background: var(--banco-line-strong);
+  border-radius: 2px;
+  flex: 0 1 40px;
+  height: 2px;
+  min-width: 16px;
+}
+
+.banco-step.is-done + .banco-step__sep {
+  background: var(--banco-brand);
+}
+
+/* Form and preview side by side ---------------------------------------------- */
+.banco-split {
+  align-items: start;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.banco-split__preview {
+  position: sticky;
+  top: var(--banco-sticky);
+}
+
+@media (max-width: 1280px) {
+  .banco-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .banco-split__preview {
+    position: static;
+  }
+}
+/* Fields: layout ------------------------------------------------------------- */
+.banco-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.banco-fields--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.banco-fields--grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 782px) {
+  .banco-fields--grid,
+  .banco-fields--grid3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.banco-checklist {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.banco-checklist > legend {
+  color: var(--banco-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+.banco-checklist .banco-hint {
+  margin: -8px 0 2px;
+}
+
+/* Fields: one look for every control ------------------------------------------
+   Native controls (TextControl, TextareaControl) carry the border on the input;
+   InputControl-based ones (numbers, selects, search) on a separate "backdrop".
+   Same values everywhere: 40px, 8px corners, a 3:1 border, the brand at focus. */
+.banco-app .components-text-control__input,
+.banco-app .components-textarea-control__input {
+  background: var(--banco-card);
+  border: 1px solid var(--banco-field-border);
+  border-radius: 8px;
+  box-shadow: var(--banco-shadow-xs);
+  box-sizing: border-box;
+  color: var(--banco-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  min-height: 40px;
+  padding: 9px 12px;
+  transition: border-color 0.12s, box-shadow 0.12s;
+  width: 100%;
+}
+
+.banco-app .components-text-control__input:hover,
+.banco-app .components-textarea-control__input:hover {
+  border-color: var(--banco-field-hover);
+}
+
+.banco-app .components-text-control__input:focus,
+.banco-app .components-textarea-control__input:focus {
+  border-color: var(--banco-brand);
+  box-shadow: var(--banco-ring);
+  outline: none;
+}
+
+.banco-app .components-text-control__input::placeholder,
+.banco-app .components-textarea-control__input::placeholder {
+  color: var(--banco-faint);
+}
+
+.banco-app .components-text-control__input:disabled,
+.banco-app .components-textarea-control__input:disabled {
+  background: var(--banco-soft);
+  border-color: var(--banco-line-strong);
+  box-shadow: none;
+  color: var(--banco-faint);
+  cursor: not-allowed;
+}
+
+.banco-app .components-textarea-control__input {
+  resize: vertical;
+}
+
+.banco-app .components-input-control__container {
+  background: var(--banco-card) !important;
+  border-radius: 8px;
+}
+
+.banco-app .components-input-control__container .components-input-control__backdrop {
+  border: 1px solid var(--banco-field-border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--banco-shadow-xs) !important;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.banco-app .components-input-control__container:hover .components-input-control__backdrop {
+  border-color: var(--banco-field-hover) !important;
+}
+
+.banco-app .components-input-control__container:focus-within .components-input-control__backdrop {
+  border-color: var(--banco-brand) !important;
+  box-shadow: var(--banco-ring) !important;
+}
+
+.banco-app .components-input-control__container input.components-input-control__input,
+.banco-app .components-input-control__container select.components-select-control__input {
+  color: var(--banco-ink);
+  font-size: 14px !important;
+  min-height: 40px !important;
+  padding-left: 12px !important;
+}
+
+.banco-app .components-input-control__prefix,
+.banco-app .components-input-control__suffix {
+  align-items: center;
+  align-self: stretch;
+  color: var(--banco-muted);
+  display: flex;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.banco-app .components-input-control__prefix {
+  border-right: 1px solid var(--banco-line);
+  padding: 0 10px 0 12px;
+}
+
+.banco-app .components-input-control__suffix {
+  border-left: 1px solid var(--banco-line);
+  padding: 0 12px 0 10px;
+}
+
+.banco-app .components-input-base {
+  gap: 0 !important;
+}
+
+/* Labels: one style, including the ones InputControl writes in uppercase. */
+.banco-app .components-base-control__label,
+.banco-app .components-input-control__label,
+.banco-app .components-input-control__label label,
+.banco-app .banco-field__label {
+  color: var(--banco-ink) !important;
+  display: block;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 18px !important;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  text-transform: none !important;
+}
+
+.banco-field__optional {
+  color: var(--banco-faint);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* Toggles, checkboxes and radios keep their label beside the control, at reading size. */
+.banco-app .components-toggle-control .components-toggle-control__label,
+.banco-app .components-toggle-control label,
+.banco-app .components-checkbox-control__label,
+.banco-app .components-radio-control__option label {
+  color: var(--banco-ink) !important;
+  cursor: pointer;
+  display: inline !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+
+.banco-app .components-base-control__help,
+.banco-field__error {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-bottom: 0;
+  margin-top: 6px;
+}
+
+.banco-app .components-base-control__help {
+  color: var(--banco-muted);
+}
+
+.banco-app .components-toggle-control .components-base-control__help,
+.banco-app .components-checkbox-control .components-base-control__help {
+  margin-left: 48px;
+  margin-top: 2px;
+}
+
+.banco-app .components-checkbox-control .components-base-control__help {
+  margin-left: 30px;
+}
+
+/* Errors: the border, the ring and a line in red, with what to do. */
+.banco-field__error {
+  align-items: flex-start;
+  color: var(--banco-red);
+  display: flex;
+  gap: 6px;
+}
+
+.banco-field__error .banco-icon {
+  height: 16px;
+  margin-top: 1px;
+  width: 16px;
+}
+
+.banco-app .has-error .components-text-control__input,
+.banco-app .has-error .components-textarea-control__input,
+.banco-app .has-error .components-select-control__input {
+  border-color: var(--banco-red);
+}
+
+.banco-app .has-error .components-text-control__input:focus {
+  box-shadow: var(--banco-ring-error);
+}
+
+.banco-app .has-error .components-input-control__backdrop {
+  border-color: var(--banco-red) !important;
+}
+
+/* Toggle: a track and a thumb, the brand when on (WordPress's FormToggle markup). */
+.banco-app .components-form-toggle {
+  display: inline-block;
+  flex: none;
+  height: 22px;
+  position: relative;
+  vertical-align: middle;
+  width: 40px;
+}
+
+.banco-app .components-form-toggle .components-form-toggle__input {
+  cursor: pointer;
+  height: 100%;
+  left: 0;
+  margin: 0;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.banco-app .components-form-toggle .components-form-toggle__track {
+  background: var(--banco-field-border);
+  border: 0;
+  border-radius: 999px;
+  box-sizing: border-box;
+  height: 22px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  transition: background-color 0.15s, box-shadow 0.15s;
+  width: 40px;
+}
+
+.banco-app .components-form-toggle .components-form-toggle__thumb {
+  background: #fff;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  height: 18px;
+  left: 2px;
+  position: absolute;
+  top: 2px;
+  transition: transform 0.15s ease;
+  width: 18px;
+}
+
+.banco-app .components-form-toggle.is-checked .components-form-toggle__track {
+  background: var(--banco-brand);
+}
+
+.banco-app .components-form-toggle.is-checked .components-form-toggle__thumb {
+  background: #fff;
+  transform: translateX(18px);
+}
+
+.banco-app .components-form-toggle .components-form-toggle__input:focus-visible + .components-form-toggle__track {
+  box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+.banco-app .components-form-toggle.is-disabled {
+  opacity: 0.45;
+}
+
+/* Checkbox (CheckboxControl markup): 18px, 5px corners, the brand when ticked. */
+.banco-app .components-checkbox-control__input-container {
+  display: inline-flex;
+  flex: none;
+  height: 18px;
+  margin: 0;
+  position: relative;
+  vertical-align: middle;
+  width: 18px;
+}
+
+.banco-app input.components-checkbox-control__input[type=checkbox] {
+  appearance: none;
+  background: var(--banco-card);
+  border: 1.5px solid var(--banco-field-border);
+  border-radius: 5px;
+  box-shadow: var(--banco-shadow-xs);
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.12s, border-color 0.12s;
+  width: 18px;
+}
+
+.banco-app input.components-checkbox-control__input[type=checkbox]:hover {
+  border-color: var(--banco-field-hover);
+}
+
+.banco-app input.components-checkbox-control__input[type=checkbox]:checked,
+.banco-app input.components-checkbox-control__input[type=checkbox]:indeterminate {
+  background: var(--banco-brand);
+  border-color: var(--banco-brand);
+}
+
+.banco-app input.components-checkbox-control__input[type=checkbox]:focus-visible {
+  box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+  outline: none;
+}
+
+.banco-app input.components-checkbox-control__input[type=checkbox]::before {
+  display: none;
+}
+
+.banco-app .components-checkbox-control__checked,
+.banco-app .components-checkbox-control__indeterminate {
+  color: #fff;
+  fill: none;
+  height: 14px;
+  left: 2px;
+  pointer-events: none;
+  position: absolute;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+  top: 2px;
+  width: 14px;
+}
+
+/* Radio (RadioControl markup). */
+.banco-app .components-radio-control__group-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.banco-app .components-radio-control__option {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.banco-app input.components-radio-control__input[type=radio] {
+  appearance: none;
+  background: var(--banco-card);
+  border: 1.5px solid var(--banco-field-border);
+  border-radius: 50%;
+  box-shadow: var(--banco-shadow-xs);
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: none;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  transition: border 0.12s;
+  width: 18px;
+}
+
+.banco-app input.components-radio-control__input[type=radio]:checked {
+  border: 5.5px solid var(--banco-brand);
+}
+
+.banco-app input.components-radio-control__input[type=radio]::before {
+  display: none;
+}
+
+.banco-app input.components-radio-control__input[type=radio]:focus-visible {
+  box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+  outline: none;
+}
+
+/* The row of a toggle or checkbox and its label. */
+.banco-control-row,
+.banco-app .components-toggle-control .components-flex,
+.banco-app .components-checkbox-control .components-base-control__field {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+
+.banco-app .components-toggle-control .banco-control-row {
+  gap: 8px;
+}
+
+/* Copy field: a value to paste elsewhere, and the button that copies it. */
+.banco-copy {
+  align-items: flex-end;
+  display: flex;
+  gap: 8px;
+}
+
+.banco-copy .components-base-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.banco-app .banco-copy .components-text-control__input {
+  background: var(--banco-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+/* Segmented: two to four choices that switch a view ------------------------------ */
+.banco-segmented {
+  align-self: flex-start;
+  background: var(--banco-track-soft);
+  border-radius: 10px;
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 3px;
+}
+
+.banco-app .banco-segmented .components-button {
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+  color: var(--banco-muted);
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+}
+
+.banco-app .banco-segmented .components-button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--banco-ink);
+}
+
+.banco-app .banco-segmented .components-button.is-pressed,
+.banco-app .banco-segmented .components-button.is-pressed:hover:not(:disabled) {
+  background: var(--banco-card);
+  box-shadow: var(--banco-shadow-sm);
+  color: var(--banco-ink);
+}
+
+/* Preview: what the site will show, from the unsaved settings ------------------------- */
+.banco-preview {
+  background: var(--banco-card);
+  border: 1px solid var(--banco-line);
+  border-radius: var(--banco-radius);
+  box-shadow: var(--banco-shadow-xs);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.banco-preview__bar {
+  align-items: center;
+  border-bottom: 1px solid var(--banco-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 8px 8px 8px 16px;
+}
+
+.banco-preview__source {
+  align-items: center;
+  display: inline-flex;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.banco-preview__source .components-spinner {
+  margin: 0;
+}
+
+.banco-preview__tools {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.banco-preview__tools .components-base-control {
+  min-width: 132px;
+}
+
+/* The stage: a dotted table, like a design tool's. */
+.banco-preview__stage {
+  background-color: var(--banco-track-soft);
+  background-image: radial-gradient(var(--banco-line-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.banco-preview__stage iframe,
+.banco-preview__frame {
+  background: #fff;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: var(--banco-shadow-md);
+  height: 640px;
+  transition: width 0.25s ease;
+  width: 100%;
+}
+
+.banco-preview__stage.is-mobile iframe,
+.banco-preview__stage.is-mobile .banco-preview__frame {
+  border-radius: 18px;
+  flex: none;
+  height: 520px;
+  width: 375px;
+}
+
+.banco-preview__link {
+  border-top: 1px solid var(--banco-line);
+  color: var(--banco-muted);
+  font-size: 12px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: 10px 16px;
+}
+
+.banco-preview__error {
+  margin: 0;
+  padding: 24px 16px;
+}
+
+/* Charts --------------------------------------------------------------------- */
+.banco-chart {
+  position: relative;
+}
+
+.banco-chart svg {
+  display: block;
+  height: auto;
+  overflow: visible;
+  width: 100%;
+}
+
+.banco-chart svg:focus {
+  outline: none;
+}
+
+.banco-chart svg:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--banco-brand);
+  outline-offset: 4px;
+}
+
+.banco-chart__readout {
+  align-items: baseline;
+  color: var(--banco-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  min-height: 24px;
+}
+
+.banco-chart__readout strong {
+  color: var(--banco-ink);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.banco-chart__grid {
+  shape-rendering: crispEdges;
+  stroke: var(--banco-grid);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.banco-chart__grid.is-base {
+  stroke: var(--banco-grid-base);
+  stroke-dasharray: none;
+}
+
+.banco-chart__tick {
+  fill: var(--banco-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.banco-chart__area {
+  fill: var(--banco-brand);
+  fill-opacity: 0.1;
+}
+
+.banco-chart__line {
+  fill: none;
+  stroke: var(--banco-brand);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.25;
+}
+
+.banco-chart__line.is-second {
+  stroke: var(--banco-series-2);
+}
+
+.banco-chart__cross {
+  shape-rendering: crispEdges;
+  stroke: var(--banco-crosshair);
+  stroke-width: 1;
+}
+
+.banco-chart__dot {
+  fill: var(--banco-brand);
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.banco-chart__dot.is-second {
+  fill: var(--banco-series-2);
+}
+
+.banco-chart__hit {
+  cursor: default;
+  fill: transparent;
+}
+
+.banco-chart__bar {
+  fill: color-mix(in srgb, var(--banco-brand) 55%, #fff);
+  pointer-events: none;
+  transition: fill 0.12s;
+}
+
+.banco-chart__bar.is-active {
+  fill: var(--banco-brand);
+}
+
+.banco-chart__bar.is-zero {
+  fill: var(--banco-line);
+}
+
+.banco-legend {
+  color: var(--banco-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.banco-legend li {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+}
+
+.banco-legend i {
+  background: var(--banco-brand);
+  border-radius: 2px;
+  display: inline-block;
+  height: 3px;
+  width: 14px;
+}
+
+.banco-legend i.is-second {
+  background: var(--banco-series-2);
+}
+
+/* Bars: the top N of something --------------------------------------------------- */
+.banco-bars {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.banco-bars li {
+  align-items: center;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(40px, 1fr) 56px;
+  margin: 0;
+}
+
+.banco-bars__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.banco-bars__track {
+  background: var(--banco-track-soft);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.banco-bars__track span {
+  background: var(--banco-brand);
+  border-radius: 999px;
+  display: block;
+  height: 100%;
+}
+
+.banco-bars__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Progress -------------------------------------------------------------------- */
+.banco-progress-wrap {
+  max-width: 360px;
+}
+
+.banco-progress__labels {
+  color: var(--banco-muted);
+  display: flex;
+  font-size: 13px;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.banco-progress__labels strong {
+  color: var(--banco-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.banco-progress {
+  background: var(--banco-track-soft);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.banco-progress__bar {
+  background: var(--banco-brand);
+  border-radius: inherit;
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+/* Checks: is everything in place? --------------------------------------------- */
+.banco-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.banco-checks li {
+  align-items: flex-start;
+  border-top: 1px solid var(--banco-line);
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 0;
+}
+
+.banco-checks li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.banco-checks li:last-child {
+  padding-bottom: 0;
+}
+
+.banco-checks p {
+  color: var(--banco-muted);
+  margin: 2px 0 0;
+}
+
+.banco-checks code {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.banco-checks__icon {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  flex: none;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+
+.banco-checks__icon .banco-icon {
+  height: 14px;
+  stroke-width: 2.5;
+  width: 14px;
+}
+
+.banco-checks .is-good .banco-checks__icon {
+  background: var(--banco-green-soft);
+  color: var(--banco-green);
+}
+
+.banco-checks .is-recommended .banco-checks__icon {
+  background: var(--banco-amber-soft);
+  color: var(--banco-amber);
+}
+
+.banco-checks .is-critical .banco-checks__icon {
+  background: var(--banco-red-soft);
+  color: var(--banco-red);
+}
+
+.banco-checks.is-compact li {
+  padding: 9px 0;
+}
+
+.banco-checks.is-compact strong {
+  font-weight: 500;
+}
+
+/* Empty, loading, skeleton -------------------------------------------------------- */
+.banco-empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.banco-empty__icon {
+  align-items: center;
+  background: var(--banco-brand-soft);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--banco-brand-soft) 45%, transparent);
+  color: var(--banco-brand);
+  display: inline-flex;
+  height: 48px;
+  justify-content: center;
+  margin-bottom: 18px;
+  width: 48px;
+}
+
+.banco-empty__icon .banco-icon {
+  height: 24px;
+  width: 24px;
+}
+
+.banco-empty__title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.banco-empty__text {
+  color: var(--banco-muted);
+  margin: 0 auto;
+  max-width: 46ch;
+}
+
+.banco-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.banco-loading {
+  align-items: center;
+  color: var(--banco-muted);
+  display: flex;
+  gap: 10px;
+  padding: 40px 0;
+}
+
+.banco-loading .components-spinner {
+  margin: 0;
+}
+
+.banco-card .banco-loading {
+  padding: 8px 0;
+}
+
+.banco-skeleton {
+  animation: banco-shimmer 1.6s ease-in-out infinite;
+  background: linear-gradient(90deg, var(--banco-track-soft) 25%, var(--banco-soft) 45%, var(--banco-track-soft) 65%);
+  background-size: 300% 100%;
+  border-radius: 6px;
+  display: block;
+  height: 12px;
+}
+
+.banco-skeleton.is-title {
+  height: 16px;
+  width: 40%;
+}
+
+.banco-skeleton.is-circle {
+  border-radius: 50%;
+  flex: none;
+  height: 32px;
+  width: 32px;
+}
+
+.banco-skeleton.is-value {
+  height: 34px;
+  width: 50%;
+}
+
+.banco-skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.banco-skeleton-row {
+  align-items: center;
+  border-top: 1px solid var(--banco-line);
+  display: flex;
+  gap: 12px;
+  padding: 14px var(--banco-pad);
+}
+
+.banco-skeleton-row:first-child {
+  border-top: 0;
+}
+
+@keyframes banco-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banco-skeleton {
+    animation: none;
+  }
+  .banco-progress__bar,
+  .banco-preview__stage iframe,
+  .banco-preview__frame,
+  .banco-app .components-form-toggle .components-form-toggle__thumb {
+    transition: none;
+  }
+}

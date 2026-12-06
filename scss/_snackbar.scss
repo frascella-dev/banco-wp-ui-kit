@@ -1,0 +1,40 @@
+/* Snackbar: «Salvato», for a few seconds ------------------------------------- */
+
+.banco-snackbar,
+.banco-screen .components-snackbar {
+	align-items: center;
+	background: #1e1e1e;
+	border-radius: 10px;
+	box-shadow: var(--banco-shadow-lg);
+	color: #fff;
+	display: inline-flex;
+	font-size: 14px;
+	gap: 12px;
+	max-width: 480px;
+	min-height: 44px;
+	padding: 6px 6px 6px 16px;
+}
+
+.banco-snackbar__icon {
+	color: #7ad49a;
+}
+
+.banco-snackbar__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.banco-app .banco-snackbar .components-button {
+	color: #fff;
+}
+
+.banco-app .banco-snackbar .components-button:hover:not(:disabled) {
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+.banco-app .banco-snackbar .components-button.is-link {
+	font-weight: 600;
+	padding: 0 8px;
+	text-decoration: none;
+}

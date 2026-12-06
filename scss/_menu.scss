@@ -1,0 +1,86 @@
+/* Menu: the actions behind a «⋯» ---------------------------------------------- */
+
+.banco-menu {
+	background: var(--banco-card);
+	border: 1px solid var(--banco-line);
+	border-radius: 10px;
+	box-shadow: var(--banco-shadow-lg);
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 200px;
+	padding: 6px;
+}
+
+.banco-menu__item {
+	align-items: center;
+	background: none;
+	border: 0;
+	border-radius: 6px;
+	color: var(--banco-ink);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-size: 14px;
+	gap: 10px;
+	height: 36px;
+	padding: 0 10px;
+	text-align: left;
+	width: 100%;
+}
+
+.banco-menu__item .banco-icon {
+	color: var(--banco-muted);
+	height: 18px;
+	width: 18px;
+}
+
+.banco-menu__item:hover,
+.banco-menu__item:focus-visible {
+	background: var(--banco-soft);
+	outline: 0;
+}
+
+.banco-menu__item.is-destructive,
+.banco-menu__item.is-destructive .banco-icon {
+	color: var(--banco-red);
+}
+
+.banco-menu__item.is-destructive:hover {
+	background: var(--banco-red-soft);
+}
+
+.banco-menu__hint {
+	color: var(--banco-faint);
+	font-size: 12px;
+	margin-left: auto;
+}
+
+.banco-menu__sep {
+	background: var(--banco-line);
+	height: 1px;
+	margin: 5px -6px;
+}
+
+.banco-menu-wrap {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* WordPress's DropdownMenu, drawn the same. */
+
+.banco-screen .components-dropdown-menu__menu {
+	padding: 6px;
+}
+
+.banco-screen .components-popover:not(.is-unstyled) .components-popover__content {
+	border-radius: 10px;
+	box-shadow: var(--banco-shadow-lg);
+	outline: 1px solid var(--banco-line);
+}
+
+.banco-screen .components-dropdown-menu__menu .components-menu-item__button {
+	border-radius: 6px;
+	min-height: 36px;
+}

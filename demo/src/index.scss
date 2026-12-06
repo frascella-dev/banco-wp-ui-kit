@@ -1,0 +1,13 @@
+@use '../../scss/banco';
+
+body.banco-demo-screen {
+	--banco-brand: #4f3bd6;
+	--banco-brand-soft: #efecff;
+}
+
+.banco-demo-snack {
+	bottom: 24px;
+	left: 184px;
+	position: fixed;
+	z-index: 100;
+}

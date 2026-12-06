@@ -1,0 +1,57 @@
+/* Tokens ------------------------------------------------------------------- */
+
+:where(.banco-screen) {
+	--banco-ink: #1e1e1e;
+	--banco-muted: #5f6368;
+	--banco-faint: #646970;
+	--banco-line: #e2e4e7;
+	--banco-line-strong: #c9ccd1;
+	--banco-soft: #f6f7f9;
+	--banco-head: #f9fafb;
+	--banco-card: #fff;
+	--banco-canvas: #f3f4f6;
+	--banco-track: #e9ebee;
+	--banco-track-soft: #eef0f2;
+	--banco-badge-ink: #50575e;
+	--banco-field-border: #8c8f94;
+	--banco-field-hover: #50575e;
+	--banco-grid: #eceef0;
+	--banco-grid-base: #d5d8dc;
+	--banco-crosshair: #c3c7cc;
+	--banco-note: #fffbeb;
+	--banco-green: #107a3d;
+	--banco-green-soft: #e6f4ea;
+	--banco-amber: #8a5a00;
+	--banco-amber-soft: #fff4d6;
+	--banco-red: #b32d2e;
+	--banco-red-soft: #fcebea;
+	--banco-blue: #2271b1;
+	--banco-blue-soft: #eaf2fa;
+	--banco-brand: #4f3bd6;
+	--banco-brand-soft: #efecff;
+	--banco-series-2: #257de0;
+	--banco-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+	--banco-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+	--banco-shadow-md: 0 6px 16px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04);
+	--banco-shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.16), 0 4px 10px rgba(16, 24, 40, 0.06);
+	--banco-radius: 12px;
+	--banco-gutter: 32px;
+	--banco-pad: 24px;
+	--banco-sticky: 52px;
+	/* Derived from the brand, so no plugin can copy a sibling's by mistake again. */
+	--banco-brand-hover: color-mix(in srgb, var(--banco-brand) 86%, #000);
+	--banco-brand-active: color-mix(in srgb, var(--banco-brand) 74%, #000);
+	--banco-ring: 0 0 0 3px color-mix(in srgb, var(--banco-brand) 22%, transparent);
+	--banco-ring-error: 0 0 0 3px color-mix(in srgb, var(--banco-red) 20%, transparent);
+	/* WordPress's own components read this: their accents follow the plugin too. */
+	--wp-components-color-accent: var(--banco-brand);
+	--wp-components-color-accent-darker-10: var(--banco-brand-hover);
+	--wp-components-color-accent-darker-20: var(--banco-brand-active);
+}
+
+@media (max-width: 782px) {
+	:where(.banco-screen) {
+		--banco-gutter: 12px;
+		--banco-pad: 16px;
+	}
+}

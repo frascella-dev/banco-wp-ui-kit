@@ -1,0 +1,49 @@
+/* Grids --------------------------------------------------------------------- */
+
+.banco-grid {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-bottom: 20px;
+}
+
+.banco-dashboard {
+	align-items: stretch;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin-bottom: 20px;
+}
+
+.banco-grid > .banco-card,
+.banco-dashboard > .banco-card {
+	margin: 0;
+}
+
+.banco-dashboard__wide {
+	grid-column: span 2;
+}
+
+.banco-dashboard__tall {
+	grid-row: span 2;
+}
+
+.banco-dashboard__full {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 1100px) {
+	.banco-grid,
+	.banco-dashboard {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.banco-dashboard__wide,
+	.banco-dashboard__full {
+		grid-column: auto;
+	}
+
+	.banco-dashboard__tall {
+		grid-row: auto;
+	}
+}

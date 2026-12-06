@@ -1,0 +1,23 @@
+/* Form and preview side by side ---------------------------------------------- */
+
+.banco-split {
+	align-items: start;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.banco-split__preview {
+	position: sticky;
+	top: var(--banco-sticky);
+}
+
+@media (max-width: 1280px) {
+	.banco-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.banco-split__preview {
+		position: static;
+	}
+}

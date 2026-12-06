@@ -1,0 +1,211 @@
+/* Tables -------------------------------------------------------------------- */
+
+/* The table scrolls inside its card, never the page. */
+
+.banco-table-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+}
+
+.banco-table-scroll:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: -2px;
+}
+
+.banco-table {
+	border-collapse: separate;
+	border-spacing: 0;
+	width: 100%;
+}
+
+.banco-table th {
+	background: var(--banco-head);
+	border-bottom: 1px solid var(--banco-line);
+	color: var(--banco-muted);
+	font-size: 12px;
+	font-weight: 600;
+	height: 40px;
+	letter-spacing: 0.01em;
+	padding: 0 16px;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.banco-card__head + .banco-card__body.is-flush .banco-table th,
+.banco-toolbar + .banco-table-scroll .banco-table th,
+.banco-bulk + .banco-table-scroll .banco-table th {
+	border-top: 1px solid var(--banco-line);
+}
+
+.banco-table td {
+	border-bottom: 1px solid var(--banco-line);
+	line-height: 20px;
+	padding: 14px 16px;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.banco-table th:first-child,
+.banco-table td:first-child {
+	padding-left: var(--banco-pad);
+}
+
+.banco-table th:last-child,
+.banco-table td:last-child {
+	padding-right: var(--banco-pad);
+}
+
+/* The main column takes the room and wraps; the others keep to one line. */
+
+.banco-table .is-main {
+	white-space: normal;
+	width: 100%;
+}
+
+.banco-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.banco-table tbody tr {
+	transition: background-color 0.1s;
+}
+
+.banco-table tbody tr:hover td {
+	background: var(--banco-head);
+}
+
+.banco-table tbody tr.is-selected td {
+	background: color-mix(in srgb, var(--banco-brand-soft) 60%, #fff);
+}
+
+.banco-table .is-num {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.banco-table .is-select {
+	padding-right: 0;
+	width: 1%;
+}
+
+.banco-table .is-actions {
+	text-align: right;
+	width: 1%;
+}
+
+.banco-table__actions {
+	align-items: center;
+	display: inline-flex;
+	gap: 4px;
+	justify-content: flex-end;
+}
+
+.banco-table__entity {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	min-width: 0;
+}
+
+.banco-table__entity > div {
+	min-width: 0;
+}
+
+.banco-table__primary {
+	color: var(--banco-ink);
+	display: block;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+	text-decoration: none;
+}
+
+a.banco-table__primary:hover {
+	color: var(--banco-brand);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.banco-table__secondary {
+	color: var(--banco-faint);
+	display: block;
+	font-size: 13px;
+	margin-top: 1px;
+	overflow-wrap: anywhere;
+}
+
+.banco-table__muted {
+	color: var(--banco-muted);
+}
+
+.banco-table__sort {
+	align-items: center;
+	background: none;
+	border: 0;
+	border-radius: 4px;
+	color: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	gap: 4px;
+	margin: 0 -4px;
+	padding: 2px 4px;
+}
+
+.banco-table__sort:hover,
+.banco-table th[aria-sort] {
+	color: var(--banco-ink);
+}
+
+.banco-table__sort:focus-visible {
+	outline: 2px solid var(--banco-brand);
+}
+
+.banco-table__sort .banco-icon {
+	height: 14px;
+	stroke-width: 2.25;
+	width: 14px;
+}
+
+.banco-table__sort .is-idle {
+	opacity: 0.35;
+}
+
+.banco-table.is-compact td {
+	padding-bottom: 9px;
+	padding-top: 9px;
+}
+
+.banco-table.is-busy tbody {
+	opacity: 0.55;
+	transition: opacity 0.15s;
+}
+
+.banco-table__empty td {
+	padding: 0;
+}
+
+@media (max-width: 782px) {
+	.banco-table th:nth-child(n + 3):not(.is-actions),
+	.banco-table td:nth-child(n + 3):not(.is-actions):not([colspan]) {
+		display: none;
+	}
+}
+
+/* Selection bar: what you can do with the rows you ticked. */
+
+.banco-bulk {
+	align-items: center;
+	background: color-mix(in srgb, var(--banco-brand-soft) 70%, #fff);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-height: 56px;
+	padding: 8px 16px 8px var(--banco-pad);
+}
+
+.banco-bulk__count {
+	color: var(--banco-brand);
+	font-weight: 600;
+	margin-right: auto;
+}

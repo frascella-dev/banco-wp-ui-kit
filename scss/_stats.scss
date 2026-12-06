@@ -1,0 +1,194 @@
+/* Big numbers --------------------------------------------------------------- */
+
+.banco-stat {
+	background: var(--banco-card);
+	border: 1px solid var(--banco-line);
+	border-radius: var(--banco-radius);
+	box-shadow: var(--banco-shadow-xs);
+	color: inherit;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	padding: 20px var(--banco-pad) 22px;
+	text-decoration: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+a.banco-stat:hover,
+a.banco-stat:focus {
+	border-color: var(--banco-line-strong);
+	box-shadow: var(--banco-shadow-md);
+	color: inherit;
+}
+
+a.banco-stat:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: 2px;
+}
+
+.banco-stat__top {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	min-height: 24px;
+}
+
+.banco-stat__label {
+	color: var(--banco-muted);
+	font-weight: 500;
+}
+
+.banco-stat__icon {
+	align-items: center;
+	background: var(--banco-brand-soft);
+	border-radius: 9px;
+	color: var(--banco-brand);
+	display: inline-flex;
+	flex: none;
+	height: 32px;
+	justify-content: center;
+	margin: -4px 0;
+	width: 32px;
+}
+
+.banco-stat__icon .banco-icon {
+	height: 18px;
+	width: 18px;
+}
+
+.banco-stat__row {
+	align-items: flex-end;
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+}
+
+.banco-stat__value {
+	font-size: 38px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1.1;
+}
+
+.banco-stat__note {
+	align-items: center;
+	color: var(--banco-faint);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 13px;
+	gap: 6px;
+}
+
+.banco-spark {
+	display: block;
+	flex: none;
+	height: 36px;
+	overflow: visible;
+	width: 104px;
+}
+
+.banco-spark__line {
+	fill: none;
+	stroke: var(--banco-brand);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2;
+}
+
+.banco-spark__area {
+	fill: var(--banco-brand);
+	fill-opacity: 0.1;
+}
+
+.banco-trend {
+	align-items: center;
+	background: var(--banco-track-soft);
+	border-radius: 999px;
+	color: var(--banco-badge-ink);
+	display: inline-flex;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	gap: 2px;
+	height: 22px;
+	padding: 0 8px 0 5px;
+}
+
+.banco-trend .banco-icon {
+	height: 14px;
+	stroke-width: 2.25;
+	width: 14px;
+}
+
+.banco-trend.is-good {
+	background: var(--banco-green-soft);
+	color: var(--banco-green);
+}
+
+.banco-trend.is-bad {
+	background: var(--banco-red-soft);
+	color: var(--banco-red);
+}
+
+/* The one number that matters most: the kit's gradient (dark, brand, light), derived. */
+
+.banco-stat.is-accent {
+	background: linear-gradient(135deg, color-mix(in srgb, var(--banco-brand) 45%, #000) 0%, var(--banco-brand) 60%, color-mix(in srgb, var(--banco-brand) 75%, #fff) 100%);
+	border-color: transparent;
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--banco-brand) 24%, transparent);
+	color: #fff;
+}
+
+.banco-stat.is-accent .banco-stat__label,
+.banco-stat.is-accent .banco-stat__note {
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.banco-stat.is-accent .banco-stat__icon {
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+}
+
+.banco-stat.is-accent .banco-trend {
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+}
+
+.banco-stat.is-accent .banco-spark__line {
+	stroke: #fff;
+}
+
+.banco-stat.is-accent .banco-spark__area {
+	fill: #fff;
+	fill-opacity: 0.14;
+}
+
+a.banco-stat.is-accent:hover,
+a.banco-stat.is-accent:focus {
+	box-shadow: 0 10px 28px color-mix(in srgb, var(--banco-brand) 32%, transparent);
+	color: #fff;
+}
+
+.banco-kpis {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-bottom: 20px;
+}
+
+.banco-kpis .banco-stat {
+	padding: 18px 20px 20px;
+}
+
+.banco-kpis .banco-stat__value {
+	font-size: 30px;
+}
+
+@media (max-width: 1100px) {
+	.banco-kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

@@ -1,0 +1,130 @@
+/* Empty, loading, skeleton -------------------------------------------------------- */
+
+.banco-empty {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	padding: 48px 24px;
+	text-align: center;
+}
+
+.banco-empty__icon {
+	align-items: center;
+	background: var(--banco-brand-soft);
+	border-radius: 50%;
+	box-shadow: 0 0 0 8px color-mix(in srgb, var(--banco-brand-soft) 45%, transparent);
+	color: var(--banco-brand);
+	display: inline-flex;
+	height: 48px;
+	justify-content: center;
+	margin-bottom: 18px;
+	width: 48px;
+}
+
+.banco-empty__icon .banco-icon {
+	height: 24px;
+	width: 24px;
+}
+
+.banco-empty__title {
+	font-size: 16px;
+	font-weight: 600;
+	margin: 0 0 6px;
+}
+
+.banco-empty__text {
+	color: var(--banco-muted);
+	margin: 0 auto;
+	max-width: 46ch;
+}
+
+.banco-empty__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+	margin-top: 20px;
+}
+
+.banco-loading {
+	align-items: center;
+	color: var(--banco-muted);
+	display: flex;
+	gap: 10px;
+	padding: 40px 0;
+}
+
+.banco-loading .components-spinner {
+	margin: 0;
+}
+
+.banco-card .banco-loading {
+	padding: 8px 0;
+}
+
+.banco-skeleton {
+	animation: banco-shimmer 1.6s ease-in-out infinite;
+	background: linear-gradient(90deg, var(--banco-track-soft) 25%, var(--banco-soft) 45%, var(--banco-track-soft) 65%);
+	background-size: 300% 100%;
+	border-radius: 6px;
+	display: block;
+	height: 12px;
+}
+
+.banco-skeleton.is-title {
+	height: 16px;
+	width: 40%;
+}
+
+.banco-skeleton.is-circle {
+	border-radius: 50%;
+	flex: none;
+	height: 32px;
+	width: 32px;
+}
+
+.banco-skeleton.is-value {
+	height: 34px;
+	width: 50%;
+}
+
+.banco-skeleton-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.banco-skeleton-row {
+	align-items: center;
+	border-top: 1px solid var(--banco-line);
+	display: flex;
+	gap: 12px;
+	padding: 14px var(--banco-pad);
+}
+
+.banco-skeleton-row:first-child {
+	border-top: 0;
+}
+
+@keyframes banco-shimmer {
+	from {
+		background-position: 100% 0;
+	}
+
+	to {
+		background-position: 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.banco-skeleton {
+		animation: none;
+	}
+
+	.banco-progress__bar,
+	.banco-preview__stage iframe,
+	.banco-preview__frame,
+	.banco-app .components-form-toggle .components-form-toggle__thumb {
+		transition: none;
+	}
+}

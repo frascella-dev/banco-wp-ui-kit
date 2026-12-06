@@ -1,0 +1,87 @@
+/* Preview: what the site will show, from the unsaved settings ------------------------- */
+
+.banco-preview {
+	background: var(--banco-card);
+	border: 1px solid var(--banco-line);
+	border-radius: var(--banco-radius);
+	box-shadow: var(--banco-shadow-xs);
+	min-width: 0;
+	overflow: hidden;
+}
+
+.banco-preview__bar {
+	align-items: center;
+	border-bottom: 1px solid var(--banco-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+	padding: 8px 8px 8px 16px;
+}
+
+.banco-preview__source {
+	align-items: center;
+	display: inline-flex;
+	font-weight: 600;
+	gap: 8px;
+}
+
+.banco-preview__source .components-spinner {
+	margin: 0;
+}
+
+.banco-preview__tools {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.banco-preview__tools .components-base-control {
+	min-width: 132px;
+}
+
+/* The stage: a dotted table, like a design tool's. */
+
+.banco-preview__stage {
+	background-color: var(--banco-track-soft);
+	background-image: radial-gradient(var(--banco-line-strong) 1px, transparent 1px);
+	background-size: 16px 16px;
+	display: flex;
+	justify-content: center;
+	overflow-x: auto;
+	padding: 20px;
+}
+
+.banco-preview__stage iframe,
+.banco-preview__frame {
+	background: #fff;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: var(--banco-shadow-md);
+	height: 640px;
+	transition: width 0.25s ease;
+	width: 100%;
+}
+
+.banco-preview__stage.is-mobile iframe,
+.banco-preview__stage.is-mobile .banco-preview__frame {
+	border-radius: 18px;
+	flex: none;
+	height: 520px;
+	width: 375px;
+}
+
+.banco-preview__link {
+	border-top: 1px solid var(--banco-line);
+	color: var(--banco-muted);
+	font-size: 12px;
+	margin: 0;
+	overflow-wrap: anywhere;
+	padding: 10px 16px;
+}
+
+.banco-preview__error {
+	margin: 0;
+	padding: 24px 16px;
+}

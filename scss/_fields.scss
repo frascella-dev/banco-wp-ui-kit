@@ -1,0 +1,447 @@
+/* Fields: layout ------------------------------------------------------------- */
+
+.banco-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.banco-fields--grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.banco-fields--grid3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 782px) {
+	.banco-fields--grid,
+	.banco-fields--grid3 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.banco-checklist {
+	border: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+.banco-checklist > legend {
+	color: var(--banco-ink);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 18px;
+	margin-bottom: 4px;
+	padding: 0;
+}
+
+.banco-checklist .banco-hint {
+	margin: -8px 0 2px;
+}
+
+/* Fields: one look for every control ------------------------------------------
+   Native controls (TextControl, TextareaControl) carry the border on the input;
+   InputControl-based ones (numbers, selects, search) on a separate "backdrop".
+   Same values everywhere: 40px, 8px corners, a 3:1 border, the brand at focus. */
+
+.banco-app .components-text-control__input,
+.banco-app .components-textarea-control__input {
+	background: var(--banco-card);
+	border: 1px solid var(--banco-field-border);
+	border-radius: 8px;
+	box-shadow: var(--banco-shadow-xs);
+	box-sizing: border-box;
+	color: var(--banco-ink);
+	font: inherit;
+	font-size: 14px;
+	line-height: 20px;
+	margin: 0;
+	min-height: 40px;
+	padding: 9px 12px;
+	transition: border-color 0.12s, box-shadow 0.12s;
+	width: 100%;
+}
+
+.banco-app .components-text-control__input:hover,
+.banco-app .components-textarea-control__input:hover {
+	border-color: var(--banco-field-hover);
+}
+
+.banco-app .components-text-control__input:focus,
+.banco-app .components-textarea-control__input:focus {
+	border-color: var(--banco-brand);
+	box-shadow: var(--banco-ring);
+	outline: none;
+}
+
+.banco-app .components-text-control__input::placeholder,
+.banco-app .components-textarea-control__input::placeholder {
+	color: var(--banco-faint);
+}
+
+.banco-app .components-text-control__input:disabled,
+.banco-app .components-textarea-control__input:disabled {
+	background: var(--banco-soft);
+	border-color: var(--banco-line-strong);
+	box-shadow: none;
+	color: var(--banco-faint);
+	cursor: not-allowed;
+}
+
+.banco-app .components-textarea-control__input {
+	resize: vertical;
+}
+
+.banco-app .components-input-control__container {
+	background: var(--banco-card) !important;
+	border-radius: 8px;
+}
+
+.banco-app .components-input-control__container .components-input-control__backdrop {
+	border: 1px solid var(--banco-field-border) !important;
+	border-radius: 8px !important;
+	box-shadow: var(--banco-shadow-xs) !important;
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.banco-app .components-input-control__container:hover .components-input-control__backdrop {
+	border-color: var(--banco-field-hover) !important;
+}
+
+.banco-app .components-input-control__container:focus-within .components-input-control__backdrop {
+	border-color: var(--banco-brand) !important;
+	box-shadow: var(--banco-ring) !important;
+}
+
+.banco-app .components-input-control__container input.components-input-control__input,
+.banco-app .components-input-control__container select.components-select-control__input {
+	color: var(--banco-ink);
+	font-size: 14px !important;
+	min-height: 40px !important;
+	padding-left: 12px !important;
+}
+
+.banco-app .components-input-control__prefix,
+.banco-app .components-input-control__suffix {
+	align-items: center;
+	align-self: stretch;
+	color: var(--banco-muted);
+	display: flex;
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+.banco-app .components-input-control__prefix {
+	border-right: 1px solid var(--banco-line);
+	padding: 0 10px 0 12px;
+}
+
+.banco-app .components-input-control__suffix {
+	border-left: 1px solid var(--banco-line);
+	padding: 0 12px 0 10px;
+}
+
+.banco-app .components-input-base {
+	gap: 0 !important;
+}
+
+/* Labels: one style, including the ones InputControl writes in uppercase. */
+
+.banco-app .components-base-control__label,
+.banco-app .components-input-control__label,
+.banco-app .components-input-control__label label,
+.banco-app .banco-field__label {
+	color: var(--banco-ink) !important;
+	display: block;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 18px !important;
+	margin: 0 0 6px !important;
+	padding: 0 !important;
+	text-transform: none !important;
+}
+
+.banco-field__optional {
+	color: var(--banco-faint);
+	font-weight: 400;
+	margin-left: 4px;
+}
+
+/* Toggles, checkboxes and radios keep their label beside the control, at reading size. */
+
+.banco-app .components-toggle-control .components-toggle-control__label,
+.banco-app .components-toggle-control label,
+.banco-app .components-checkbox-control__label,
+.banco-app .components-radio-control__option label {
+	color: var(--banco-ink) !important;
+	cursor: pointer;
+	display: inline !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	margin: 0 !important;
+}
+
+.banco-app .components-base-control__help,
+.banco-field__error {
+	font-size: 12.5px;
+	line-height: 1.45;
+	margin-bottom: 0;
+	margin-top: 6px;
+}
+
+.banco-app .components-base-control__help {
+	color: var(--banco-muted);
+}
+
+.banco-app .components-toggle-control .components-base-control__help,
+.banco-app .components-checkbox-control .components-base-control__help {
+	margin-left: 48px;
+	margin-top: 2px;
+}
+
+.banco-app .components-checkbox-control .components-base-control__help {
+	margin-left: 30px;
+}
+
+/* Errors: the border, the ring and a line in red, with what to do. */
+
+.banco-field__error {
+	align-items: flex-start;
+	color: var(--banco-red);
+	display: flex;
+	gap: 6px;
+}
+
+.banco-field__error .banco-icon {
+	height: 16px;
+	margin-top: 1px;
+	width: 16px;
+}
+
+.banco-app .has-error .components-text-control__input,
+.banco-app .has-error .components-textarea-control__input,
+.banco-app .has-error .components-select-control__input {
+	border-color: var(--banco-red);
+}
+
+.banco-app .has-error .components-text-control__input:focus {
+	box-shadow: var(--banco-ring-error);
+}
+
+.banco-app .has-error .components-input-control__backdrop {
+	border-color: var(--banco-red) !important;
+}
+
+/* Toggle: a track and a thumb, the brand when on (WordPress's FormToggle markup). */
+
+.banco-app .components-form-toggle {
+	display: inline-block;
+	flex: none;
+	height: 22px;
+	position: relative;
+	vertical-align: middle;
+	width: 40px;
+}
+
+.banco-app .components-form-toggle .components-form-toggle__input {
+	cursor: pointer;
+	height: 100%;
+	left: 0;
+	margin: 0;
+	opacity: 0;
+	padding: 0;
+	position: absolute;
+	top: 0;
+	width: 100%;
+	z-index: 1;
+}
+
+.banco-app .components-form-toggle .components-form-toggle__track {
+	background: var(--banco-field-border);
+	border: 0;
+	border-radius: 999px;
+	box-sizing: border-box;
+	height: 22px;
+	left: 0;
+	position: absolute;
+	top: 0;
+	transition: background-color 0.15s, box-shadow 0.15s;
+	width: 40px;
+}
+
+.banco-app .components-form-toggle .components-form-toggle__thumb {
+	background: #fff;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	height: 18px;
+	left: 2px;
+	position: absolute;
+	top: 2px;
+	transition: transform 0.15s ease;
+	width: 18px;
+}
+
+.banco-app .components-form-toggle.is-checked .components-form-toggle__track {
+	background: var(--banco-brand);
+}
+
+.banco-app .components-form-toggle.is-checked .components-form-toggle__thumb {
+	background: #fff;
+	transform: translateX(18px);
+}
+
+.banco-app .components-form-toggle .components-form-toggle__input:focus-visible + .components-form-toggle__track {
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+.banco-app .components-form-toggle.is-disabled {
+	opacity: 0.45;
+}
+
+/* Checkbox (CheckboxControl markup): 18px, 5px corners, the brand when ticked. */
+
+.banco-app .components-checkbox-control__input-container {
+	display: inline-flex;
+	flex: none;
+	height: 18px;
+	margin: 0;
+	position: relative;
+	vertical-align: middle;
+	width: 18px;
+}
+
+.banco-app input.components-checkbox-control__input[type="checkbox"] {
+	appearance: none;
+	background: var(--banco-card);
+	border: 1.5px solid var(--banco-field-border);
+	border-radius: 5px;
+	box-shadow: var(--banco-shadow-xs);
+	box-sizing: border-box;
+	cursor: pointer;
+	height: 18px;
+	margin: 0;
+	padding: 0;
+	transition: background-color 0.12s, border-color 0.12s;
+	width: 18px;
+}
+
+.banco-app input.components-checkbox-control__input[type="checkbox"]:hover {
+	border-color: var(--banco-field-hover);
+}
+
+.banco-app input.components-checkbox-control__input[type="checkbox"]:checked,
+.banco-app input.components-checkbox-control__input[type="checkbox"]:indeterminate {
+	background: var(--banco-brand);
+	border-color: var(--banco-brand);
+}
+
+.banco-app input.components-checkbox-control__input[type="checkbox"]:focus-visible {
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+	outline: none;
+}
+
+.banco-app input.components-checkbox-control__input[type="checkbox"]::before {
+	display: none;
+}
+
+.banco-app .components-checkbox-control__checked,
+.banco-app .components-checkbox-control__indeterminate {
+	color: #fff;
+	fill: none;
+	height: 14px;
+	left: 2px;
+	pointer-events: none;
+	position: absolute;
+	stroke: #fff;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.5;
+	top: 2px;
+	width: 14px;
+}
+
+/* Radio (RadioControl markup). */
+
+.banco-app .components-radio-control__group-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.banco-app .components-radio-control__option {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+}
+
+.banco-app input.components-radio-control__input[type="radio"] {
+	appearance: none;
+	background: var(--banco-card);
+	border: 1.5px solid var(--banco-field-border);
+	border-radius: 50%;
+	box-shadow: var(--banco-shadow-xs);
+	box-sizing: border-box;
+	cursor: pointer;
+	flex: none;
+	height: 18px;
+	margin: 0;
+	padding: 0;
+	transition: border 0.12s;
+	width: 18px;
+}
+
+.banco-app input.components-radio-control__input[type="radio"]:checked {
+	border: 5.5px solid var(--banco-brand);
+}
+
+.banco-app input.components-radio-control__input[type="radio"]::before {
+	display: none;
+}
+
+.banco-app input.components-radio-control__input[type="radio"]:focus-visible {
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+	outline: none;
+}
+
+/* The row of a toggle or checkbox and its label. */
+
+.banco-control-row,
+.banco-app .components-toggle-control .components-flex,
+.banco-app .components-checkbox-control .components-base-control__field {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+	margin: 0;
+}
+
+.banco-app .components-toggle-control .banco-control-row {
+	gap: 8px;
+}
+
+/* Copy field: a value to paste elsewhere, and the button that copies it. */
+
+.banco-copy {
+	align-items: flex-end;
+	display: flex;
+	gap: 8px;
+}
+
+.banco-copy .components-base-control {
+	flex: 1;
+	min-width: 0;
+}
+
+.banco-app .banco-copy .components-text-control__input {
+	background: var(--banco-soft);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 13px;
+}

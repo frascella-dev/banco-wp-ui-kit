@@ -1,0 +1,72 @@
+/* Settings: sections on the side -------------------------------------------- */
+
+.banco-settings {
+	align-items: start;
+	display: grid;
+	gap: 28px;
+	grid-template-columns: 208px minmax(0, 1fr);
+}
+
+.banco-side {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	position: sticky;
+	top: var(--banco-sticky);
+}
+
+.banco-side__item {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	border-radius: 8px;
+	color: var(--banco-muted);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-weight: 500;
+	gap: 10px;
+	height: 38px;
+	padding: 0 12px;
+	text-align: left;
+	transition: background-color 0.12s, color 0.12s;
+	white-space: nowrap;
+}
+
+.banco-side__item .banco-icon {
+	height: 18px;
+	width: 18px;
+}
+
+.banco-side__item:hover {
+	background: var(--banco-track);
+	color: var(--banco-ink);
+}
+
+.banco-side__item:focus-visible {
+	outline: 2px solid var(--banco-brand);
+}
+
+.banco-side__item.is-active {
+	background: var(--banco-card);
+	box-shadow: var(--banco-shadow-sm);
+	color: var(--banco-brand);
+}
+
+.banco-settings__main {
+	max-width: 880px;
+	min-width: 0;
+}
+
+@media (max-width: 960px) {
+	.banco-settings {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.banco-side {
+		flex-direction: row;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		position: static;
+	}
+}

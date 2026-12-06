@@ -1,0 +1,40 @@
+/* Pager --------------------------------------------------------------------- */
+
+.banco-pager {
+	align-items: center;
+	border-top: 1px solid var(--banco-line);
+	color: var(--banco-muted);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 13px;
+	gap: 8px;
+	justify-content: space-between;
+	padding: 12px var(--banco-pad);
+}
+
+.banco-pager strong {
+	color: var(--banco-ink);
+	font-weight: 600;
+}
+
+.banco-pager > div {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+}
+
+.banco-buttons {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.banco-card__body > .banco-buttons {
+	margin-top: 18px;
+}
+
+.banco-hint {
+	color: var(--banco-muted);
+	font-size: 13px;
+}

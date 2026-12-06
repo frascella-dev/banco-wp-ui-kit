@@ -1,0 +1,74 @@
+/* Checks: is everything in place? --------------------------------------------- */
+
+.banco-checks {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.banco-checks li {
+	align-items: flex-start;
+	border-top: 1px solid var(--banco-line);
+	display: flex;
+	gap: 12px;
+	margin: 0;
+	padding: 14px 0;
+}
+
+.banco-checks li:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.banco-checks li:last-child {
+	padding-bottom: 0;
+}
+
+.banco-checks p {
+	color: var(--banco-muted);
+	margin: 2px 0 0;
+}
+
+.banco-checks code {
+	display: inline-block;
+	margin-top: 8px;
+}
+
+.banco-checks__icon {
+	align-items: center;
+	border-radius: 999px;
+	display: inline-flex;
+	flex: none;
+	height: 24px;
+	justify-content: center;
+	width: 24px;
+}
+
+.banco-checks__icon .banco-icon {
+	height: 14px;
+	stroke-width: 2.5;
+	width: 14px;
+}
+
+.banco-checks .is-good .banco-checks__icon {
+	background: var(--banco-green-soft);
+	color: var(--banco-green);
+}
+
+.banco-checks .is-recommended .banco-checks__icon {
+	background: var(--banco-amber-soft);
+	color: var(--banco-amber);
+}
+
+.banco-checks .is-critical .banco-checks__icon {
+	background: var(--banco-red-soft);
+	color: var(--banco-red);
+}
+
+.banco-checks.is-compact li {
+	padding: 9px 0;
+}
+
+.banco-checks.is-compact strong {
+	font-weight: 500;
+}

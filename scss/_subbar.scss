@@ -1,0 +1,47 @@
+/* Under the header: back link, save state ---------------------------------- */
+
+.banco-subbar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 16px;
+	margin-top: -12px;
+}
+
+.banco-back {
+	align-items: center;
+	color: var(--banco-muted);
+	display: inline-flex;
+	font-weight: 500;
+	gap: 4px;
+	text-decoration: none;
+}
+
+.banco-back:hover {
+	color: var(--banco-ink);
+}
+
+.banco-unsaved {
+	align-items: center;
+	color: var(--banco-amber);
+	display: inline-flex;
+	font-size: 13px;
+	font-weight: 500;
+	gap: 6px;
+}
+
+.banco-unsaved::before {
+	background: currentColor;
+	border-radius: 50%;
+	content: "";
+	height: 6px;
+	width: 6px;
+}
+
+.banco-save-state {
+	align-self: center;
+	color: var(--banco-muted);
+	font-size: 13px;
+	margin-left: auto;
+}

@@ -1,0 +1,34 @@
+/* Segmented: two to four choices that switch a view ------------------------------ */
+
+.banco-segmented {
+	align-self: flex-start;
+	background: var(--banco-track-soft);
+	border-radius: 10px;
+	display: inline-flex;
+	gap: 2px;
+	max-width: 100%;
+	overflow-x: auto;
+	padding: 3px;
+}
+
+.banco-app .banco-segmented .components-button {
+	border: 0;
+	border-radius: 7px;
+	box-shadow: none;
+	color: var(--banco-muted);
+	flex: none;
+	height: 30px;
+	padding: 0 12px;
+}
+
+.banco-app .banco-segmented .components-button:hover:not(:disabled) {
+	background: transparent;
+	color: var(--banco-ink);
+}
+
+.banco-app .banco-segmented .components-button.is-pressed,
+.banco-app .banco-segmented .components-button.is-pressed:hover:not(:disabled) {
+	background: var(--banco-card);
+	box-shadow: var(--banco-shadow-sm);
+	color: var(--banco-ink);
+}

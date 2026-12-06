@@ -1,0 +1,37 @@
+/* Modal ---------------------------------------------------------------------- */
+
+.banco-screen .components-modal__frame {
+	border-radius: 14px;
+	box-shadow: var(--banco-shadow-lg);
+}
+
+.banco-modal-lead {
+	color: var(--banco-muted);
+	font-size: 14.5px;
+	margin: 0;
+}
+
+.banco-modal-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 24px;
+}
+
+.banco-modal__icon {
+	align-items: center;
+	background: var(--banco-brand-soft);
+	border-radius: 12px;
+	color: var(--banco-brand);
+	display: inline-flex;
+	height: 44px;
+	justify-content: center;
+	margin-bottom: 14px;
+	width: 44px;
+}
+
+.banco-modal__icon.is-destructive {
+	background: var(--banco-red-soft);
+	color: var(--banco-red);
+}

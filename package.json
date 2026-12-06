@@ -1,0 +1,57 @@
+{
+  "name": "@frascella-dev/banco-wp-ui-kit",
+  "version": "0.1.0",
+  "description": "Banco: the admin UI kit of the frascella.dev WordPress plugins. React components on @wordpress/components, one stylesheet, and the page contract that keeps the WordPress admin menu in place.",
+  "license": "GPL-2.0-or-later",
+  "author": "frascella.dev",
+  "homepage": "https://github.com/frascella-dev/banco-wp-ui-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frascella-dev/banco-wp-ui-kit.git"
+  },
+  "bugs": "https://github.com/frascella-dev/banco-wp-ui-kit/issues",
+  "keywords": [
+    "wordpress",
+    "admin",
+    "ui-kit",
+    "design-system",
+    "gutenberg",
+    "react"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "types": "types/index.d.ts",
+  "style": "dist/banco.css",
+  "sideEffects": [
+    "*.css",
+    "*.scss"
+  ],
+  "files": [
+    "src",
+    "scss",
+    "dist",
+    "php",
+    "types",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "sass --no-source-map --style=expanded scss/banco.scss dist/banco.css"
+  },
+  "peerDependencies": {
+    "@wordpress/components": ">=28",
+    "@wordpress/element": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "@wordpress/components": {
+      "optional": true
+    },
+    "@wordpress/element": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

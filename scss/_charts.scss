@@ -1,0 +1,140 @@
+/* Charts --------------------------------------------------------------------- */
+
+.banco-chart {
+	position: relative;
+}
+
+.banco-chart svg {
+	display: block;
+	height: auto;
+	overflow: visible;
+	width: 100%;
+}
+
+.banco-chart svg:focus {
+	outline: none;
+}
+
+.banco-chart svg:focus-visible {
+	border-radius: 4px;
+	outline: 2px solid var(--banco-brand);
+	outline-offset: 4px;
+}
+
+.banco-chart__readout {
+	align-items: baseline;
+	color: var(--banco-muted);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 10px;
+	min-height: 24px;
+}
+
+.banco-chart__readout strong {
+	color: var(--banco-ink);
+	font-size: 20px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.banco-chart__grid {
+	shape-rendering: crispEdges;
+	stroke: var(--banco-grid);
+	stroke-dasharray: 3 4;
+	stroke-width: 1;
+}
+
+.banco-chart__grid.is-base {
+	stroke: var(--banco-grid-base);
+	stroke-dasharray: none;
+}
+
+.banco-chart__tick {
+	fill: var(--banco-faint);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+}
+
+.banco-chart__area {
+	fill: var(--banco-brand);
+	fill-opacity: 0.1;
+}
+
+.banco-chart__line {
+	fill: none;
+	stroke: var(--banco-brand);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.25;
+}
+
+.banco-chart__line.is-second {
+	stroke: var(--banco-series-2);
+}
+
+.banco-chart__cross {
+	shape-rendering: crispEdges;
+	stroke: var(--banco-crosshair);
+	stroke-width: 1;
+}
+
+.banco-chart__dot {
+	fill: var(--banco-brand);
+	stroke: #fff;
+	stroke-width: 2.5;
+}
+
+.banco-chart__dot.is-second {
+	fill: var(--banco-series-2);
+}
+
+.banco-chart__hit {
+	cursor: default;
+	fill: transparent;
+}
+
+.banco-chart__bar {
+	fill: color-mix(in srgb, var(--banco-brand) 55%, #fff);
+	pointer-events: none;
+	transition: fill 0.12s;
+}
+
+.banco-chart__bar.is-active {
+	fill: var(--banco-brand);
+}
+
+.banco-chart__bar.is-zero {
+	fill: var(--banco-line);
+}
+
+.banco-legend {
+	color: var(--banco-muted);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 13px;
+	gap: 16px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.banco-legend li {
+	align-items: center;
+	display: flex;
+	gap: 6px;
+	margin: 0;
+}
+
+.banco-legend i {
+	background: var(--banco-brand);
+	border-radius: 2px;
+	display: inline-block;
+	height: 3px;
+	width: 14px;
+}
+
+.banco-legend i.is-second {
+	background: var(--banco-series-2);
+}

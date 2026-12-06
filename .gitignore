@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+demo/node_modules/
+demo/build/
+*.tgz
+demo/package-lock.json

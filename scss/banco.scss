@@ -1,0 +1,41 @@
+/*
+ * Banco — the admin UI kit of the frascella.dev WordPress plugins.
+ *
+ * In a plugin's SCSS:
+ *
+ *     @use '@frascella-dev/banco-wp-ui-kit/scss/banco';
+ *     body.firma-screen { --banco-brand: #2b36e8; --banco-brand-soft: #eceefe; }
+ *
+ * The page: <body class="banco-screen firma-screen">, <div class="wrap banco-wrap">, and the
+ * React root (mount() gives it .banco-app). Every rule is scoped to those classes, so nothing
+ * leaks into the rest of the admin.
+ */
+
+@use 'tokens';
+@use 'page';
+@use 'header';
+@use 'subbar';
+@use 'buttons';
+@use 'cards';
+@use 'grids';
+@use 'stats';
+@use 'badges';
+@use 'lists';
+@use 'tables';
+@use 'toolbar';
+@use 'pager';
+@use 'callout';
+@use 'snackbar';
+@use 'menu';
+@use 'modal';
+@use 'sections';
+@use 'steps';
+@use 'split';
+@use 'fields';
+@use 'segmented';
+@use 'preview';
+@use 'charts';
+@use 'bars';
+@use 'progress';
+@use 'checks';
+@use 'states';

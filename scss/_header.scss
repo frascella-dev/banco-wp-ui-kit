@@ -1,0 +1,133 @@
+/* Header -------------------------------------------------------------------- */
+
+.banco-header {
+	background: var(--banco-card);
+	border-bottom: 1px solid var(--banco-line);
+	margin-bottom: 28px;
+	padding: 22px var(--banco-gutter) 0;
+}
+
+.banco-header.is-solo {
+	padding-bottom: 22px;
+}
+
+.banco-header__top {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	justify-content: space-between;
+}
+
+.banco-header__actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.banco-brand {
+	align-items: center;
+	display: flex;
+	gap: 14px;
+	min-width: 0;
+}
+
+.banco-brand img {
+	border-radius: 10px;
+	box-shadow: 0 4px 12px rgba(18, 21, 15, 0.22);
+	display: block;
+	flex: none;
+	height: 44px;
+	width: 44px;
+}
+
+.banco-brand > div {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 44px;
+	min-width: 0;
+}
+
+.banco-brand__kicker {
+	color: var(--banco-muted);
+	display: block;
+	font-size: 12px;
+	letter-spacing: 0.02em;
+	line-height: 16px;
+}
+
+.banco-wrap .banco-brand__title,
+.banco-brand__title {
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 28px;
+	margin: 0;
+	overflow: hidden;
+	padding: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.banco-tabs {
+	display: flex;
+	gap: 4px;
+	margin: 18px 0 0 -12px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.banco-tab {
+	align-items: center;
+	border-bottom: 2px solid transparent;
+	color: var(--banco-muted);
+	display: inline-flex;
+	font-weight: 500;
+	gap: 6px;
+	padding: 10px 12px 12px;
+	text-decoration: none;
+	transition: color 0.12s, border-color 0.12s;
+	white-space: nowrap;
+}
+
+.banco-tab:hover {
+	border-bottom-color: var(--banco-line-strong);
+	color: var(--banco-ink);
+}
+
+.banco-tab:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+/* The ring only from the keyboard: a click leaves the underline alone. */
+.banco-tab:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: -2px;
+}
+
+.banco-tab.is-active {
+	border-bottom-color: var(--banco-brand);
+	color: var(--banco-ink);
+}
+
+.banco-tab__count {
+	background: var(--banco-track-soft);
+	border-radius: 999px;
+	color: var(--banco-muted);
+	font-size: 11.5px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 18px;
+	min-width: 18px;
+	padding: 0 6px;
+	text-align: center;
+}
+
+.banco-tab.is-active .banco-tab__count {
+	background: var(--banco-brand-soft);
+	color: var(--banco-brand);
+}

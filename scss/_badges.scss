@@ -1,0 +1,166 @@
+/* Badges, tags, dots, avatars --------------------------------------------------- */
+
+.banco-badge,
+.banco-status-badge {
+	align-items: center;
+	border-radius: 999px;
+	display: inline-flex;
+	font-size: 12px;
+	font-weight: 500;
+	gap: 6px;
+	height: 22px;
+	line-height: 1;
+	padding: 0 9px;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.banco-badge {
+	background: var(--banco-track-soft);
+	color: var(--banco-badge-ink);
+}
+
+.banco-badge.has-dot,
+.banco-status-badge.has-dot {
+	padding-left: 8px;
+}
+
+.banco-badge__dot {
+	background: currentColor;
+	border-radius: 50%;
+	flex: none;
+	height: 6px;
+	width: 6px;
+}
+
+.banco-badge.is-good {
+	background: var(--banco-green-soft);
+	color: var(--banco-green);
+}
+
+.banco-badge.is-warn {
+	background: var(--banco-amber-soft);
+	color: var(--banco-amber);
+}
+
+.banco-badge.is-bad {
+	background: var(--banco-red-soft);
+	color: var(--banco-red);
+}
+
+.banco-badge.is-info {
+	background: var(--banco-blue-soft);
+	color: var(--banco-blue);
+}
+
+.banco-badge.is-brand {
+	background: var(--banco-brand-soft);
+	color: var(--banco-brand);
+}
+
+/* A status with a colour of its own (Agenda's statuses, chosen per site): --status. */
+
+.banco-status-badge {
+	background: color-mix(in srgb, var(--status, #50575e) 12%, #fff);
+	color: color-mix(in srgb, var(--status, #50575e) 82%, #000);
+}
+
+.banco-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.banco-tag {
+	align-items: center;
+	background: var(--banco-card);
+	border: 1px solid var(--banco-line-strong);
+	border-radius: 6px;
+	color: var(--banco-ink);
+	display: inline-flex;
+	font-size: 12.5px;
+	gap: 2px;
+	height: 24px;
+	padding: 0 8px;
+}
+
+.banco-tag.is-removable {
+	padding-inline-end: 2px;
+}
+
+.banco-app .banco-tag .components-button {
+	border: 0;
+	border-radius: 4px;
+	color: var(--banco-muted);
+	height: 20px;
+	padding: 0;
+	width: 20px;
+}
+
+.banco-app .banco-tag .components-button .banco-icon {
+	height: 14px;
+	width: 14px;
+}
+
+.banco-dot {
+	background: var(--banco-green);
+	border-radius: 50%;
+	display: inline-block;
+	flex: none;
+	height: 8px;
+	width: 8px;
+}
+
+.banco-dot.is-off {
+	background: var(--banco-faint);
+}
+
+.banco-dot.is-warn {
+	background: var(--banco-amber);
+}
+
+.banco-dot.is-bad {
+	background: var(--banco-red);
+}
+
+.banco-dot.is-brand {
+	background: var(--banco-brand);
+}
+
+.banco-dot.is-live {
+	box-shadow: 0 0 0 3px var(--banco-green-soft);
+}
+
+.banco-avatar {
+	align-items: center;
+	background: var(--avatar-bg, var(--banco-track-soft));
+	border-radius: 50%;
+	color: var(--avatar-ink, var(--banco-badge-ink));
+	display: inline-flex;
+	flex: none;
+	font-size: 12px;
+	font-weight: 600;
+	height: 32px;
+	justify-content: center;
+	letter-spacing: 0.01em;
+	overflow: hidden;
+	width: 32px;
+}
+
+.banco-avatar img {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.banco-avatar.is-small {
+	font-size: 10.5px;
+	height: 24px;
+	width: 24px;
+}
+
+.banco-avatar.is-large {
+	font-size: 15px;
+	height: 44px;
+	width: 44px;
+}

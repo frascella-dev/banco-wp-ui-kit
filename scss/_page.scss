@@ -1,0 +1,84 @@
+/* The page and WordPress ------------------------------------------------------ */
+
+.banco-screen {
+	background: var(--banco-canvas);
+}
+
+.banco-screen #wpcontent {
+	padding-left: 0;
+}
+
+/*
+ * The page never scrolls sideways: whatever is wide scrolls inside its own box (tables,
+ * filters, tabs, sections). `clip` is the safety net: unlike `hidden` it makes no scroll
+ * container, so position: sticky keeps working.
+ */
+
+.banco-screen #wpbody-content {
+	overflow-x: clip;
+	padding-bottom: 48px;
+}
+
+.banco-screen #wpbody-content > .notice,
+.banco-screen #wpbody-content > .update-nag {
+	margin: 16px var(--banco-gutter) 0;
+}
+
+.banco-wrap {
+	margin: 0;
+}
+
+.banco-app {
+	color: var(--banco-ink);
+	font-size: 14px;
+	line-height: 1.5;
+	min-width: 0;
+	-webkit-font-smoothing: antialiased;
+}
+
+.banco-app > :not(.banco-header):not(.banco-notice):not(.components-notice) {
+	margin-left: var(--banco-gutter);
+	margin-right: var(--banco-gutter);
+}
+
+.banco-app > .banco-notice {
+	margin: 0 var(--banco-gutter) 20px;
+}
+
+.banco-app code {
+	background: var(--banco-track-soft);
+	border-radius: 5px;
+	font-size: 12.5px;
+	padding: 2px 6px;
+}
+
+.banco-app svg.banco-icon {
+	display: block;
+	fill: none;
+	flex: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.75;
+}
+
+/* Banco's icons are lines, also where WordPress fills every SVG (buttons, menu items, popovers). */
+svg.banco-icon,
+.components-button svg.banco-icon,
+.components-menu-item__button svg.banco-icon {
+	fill: none;
+	flex: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.75;
+}
+
+/*
+ * What WordPress portals to <body> (a Modal) gets its own .banco-app, so its buttons and fields
+ * look the same as on the page; without the page gutters.
+ */
+.banco-app.banco-portal > :not(.banco-header):not(.banco-notice):not(.components-notice) {
+	margin-left: 0;
+	margin-right: 0;
+}

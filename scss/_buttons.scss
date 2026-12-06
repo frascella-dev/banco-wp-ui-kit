@@ -1,0 +1,212 @@
+/* Buttons --------------------------------------------------------------------
+   WordPress's Button, drawn by Banco: 40px, 8px corners, the plugin's colour for the
+   primary. Specificity beats WordPress's own :hover:not(:disabled) rules. */
+
+.banco-app .components-button {
+	align-items: center;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	box-shadow: none;
+	box-sizing: border-box;
+	color: var(--banco-ink);
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 8px;
+	height: 40px;
+	justify-content: center;
+	line-height: 20px;
+	outline: 0;
+	padding: 0 16px;
+	text-decoration: none;
+	transition: background-color 0.12s, border-color 0.12s, box-shadow 0.12s, color 0.12s;
+	white-space: nowrap;
+}
+
+.banco-app .components-button .banco-icon {
+	height: 20px;
+	margin: 0 -2px;
+	width: 20px;
+}
+
+.banco-app .components-button:focus-visible:not(:disabled) {
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+/* Primary: the one action of the view, in the plugin's colour. */
+
+.banco-app .components-button.is-primary {
+	background: var(--banco-brand);
+	border-color: var(--banco-brand);
+	box-shadow: var(--banco-shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+	color: #fff;
+}
+
+.banco-app .components-button.is-primary:hover:not(:disabled) {
+	background: var(--banco-brand-hover);
+	border-color: var(--banco-brand-hover);
+	color: #fff;
+}
+
+.banco-app .components-button.is-primary:active:not(:disabled) {
+	background: var(--banco-brand-active);
+	border-color: var(--banco-brand-active);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.banco-app .components-button.is-primary:focus-visible:not(:disabled) {
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+/* Secondary: white, a line, the ink. */
+
+.banco-app .components-button.is-secondary {
+	background: var(--banco-card);
+	border-color: var(--banco-line-strong);
+	box-shadow: var(--banco-shadow-xs);
+	color: var(--banco-ink);
+}
+
+.banco-app .components-button.is-secondary:hover:not(:disabled) {
+	background: var(--banco-soft);
+	border-color: #a7aaad;
+	color: var(--banco-ink);
+}
+
+.banco-app .components-button.is-secondary:active:not(:disabled) {
+	background: var(--banco-track-soft);
+}
+
+.banco-app .components-button.is-secondary:focus-visible:not(:disabled) {
+	border-color: var(--banco-brand);
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+/* Tertiary: no box until you point at it. */
+
+.banco-app .components-button.is-tertiary {
+	color: var(--banco-ink);
+}
+
+.banco-app .components-button.is-tertiary:hover:not(:disabled) {
+	background: rgba(30, 30, 30, 0.06);
+	color: var(--banco-ink);
+}
+
+.banco-app .components-button.is-tertiary:active:not(:disabled) {
+	background: rgba(30, 30, 30, 0.1);
+}
+
+/* Link: inside a sentence. */
+
+.banco-app .components-button.is-link {
+	border: 0;
+	color: var(--banco-brand);
+	height: auto;
+	padding: 0;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--banco-brand) 35%, transparent);
+	text-underline-offset: 3px;
+}
+
+.banco-app .components-button.is-link:hover:not(:disabled) {
+	color: var(--banco-brand-hover);
+	text-decoration-color: currentColor;
+}
+
+/* Destructive. */
+
+.banco-app .components-button.is-destructive {
+	color: var(--banco-red);
+}
+
+.banco-app .components-button.is-primary.is-destructive {
+	background: var(--banco-red);
+	border-color: var(--banco-red);
+	color: #fff;
+}
+
+.banco-app .components-button.is-primary.is-destructive:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--banco-red) 86%, #000);
+	border-color: color-mix(in srgb, var(--banco-red) 86%, #000);
+}
+
+.banco-app .components-button.is-secondary.is-destructive {
+	border-color: color-mix(in srgb, var(--banco-red) 35%, #fff);
+	color: var(--banco-red);
+}
+
+.banco-app .components-button.is-secondary.is-destructive:hover:not(:disabled),
+.banco-app .components-button.is-tertiary.is-destructive:hover:not(:disabled) {
+	background: var(--banco-red-soft);
+	color: var(--banco-red);
+}
+
+.banco-app .components-button.is-destructive:focus-visible:not(:disabled) {
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-red);
+}
+
+/* Sizes. */
+
+.banco-app .components-button.is-compact {
+	font-size: 13px;
+	gap: 6px;
+	height: 32px;
+	padding: 0 12px;
+}
+
+.banco-app .components-button.is-compact .banco-icon {
+	height: 18px;
+	width: 18px;
+}
+
+.banco-app .components-button.is-small {
+	border-radius: 6px;
+	font-size: 13px;
+	gap: 4px;
+	height: 28px;
+	padding: 0 10px;
+}
+
+.banco-app .components-button.is-small .banco-icon {
+	height: 16px;
+	width: 16px;
+}
+
+/* Icon only: a square. */
+
+.banco-app .components-button.has-icon:not(.has-text) {
+	padding: 0;
+	width: 40px;
+}
+
+.banco-app .components-button.has-icon.is-compact:not(.has-text) {
+	width: 32px;
+}
+
+.banco-app .components-button.has-icon.is-small:not(.has-text) {
+	width: 28px;
+}
+
+.banco-app .components-button:disabled,
+.banco-app .components-button[aria-disabled="true"] {
+	box-shadow: none;
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+.banco-app .components-button.is-busy {
+	cursor: progress;
+}
+
+.banco-app .components-button .components-spinner {
+	border-color: currentColor;
+	border-top-color: transparent;
+	height: 16px;
+	margin: 0;
+	opacity: 0.85;
+	width: 16px;
+}
