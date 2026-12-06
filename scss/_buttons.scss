@@ -210,3 +210,13 @@
 	opacity: 0.85;
 	width: 16px;
 }
+
+/* WordPress's panels (PanelBody) keep their toggle: a full-width row, the title on the left. */
+.banco-app .components-panel__body-toggle.components-button {
+	justify-content: flex-start;
+	text-align: start;
+}
+
+.banco-app .components-menu-item__button.components-button {
+	justify-content: flex-start;
+}

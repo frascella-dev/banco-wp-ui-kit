@@ -82,3 +82,15 @@ svg.banco-icon,
 	margin-left: 0;
 	margin-right: 0;
 }
+
+/* Codes, hashes, table names: fixed width. */
+.banco-app .is-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+}
+
+.banco-app .is-mono textarea,
+.banco-app textarea.is-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+}

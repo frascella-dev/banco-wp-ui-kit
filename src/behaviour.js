@@ -15,8 +15,9 @@ import { createElement as h, createRoot, useEffect } from '@wordpress/element';
  * @param {string}   id                The id of the root element the plugin's PHP prints.
  * @param {Function} View              The view.
  * @param {Object}   [options]
- * @param {Object}   [options.props]   Props for the view.
- * @param {boolean}  [options.debug]   Logs the elements wider than the window (horizontal scroll).
+ * @param {Object}   [options.props]    Props for the view.
+ * @param {boolean}  [options.appClass] false when the views draw their own <div className="banco-app">.
+ * @param {boolean}  [options.debug]    Logs the elements wider than the window (horizontal scroll).
  * @return {Object|null} The React root, or null without the element.
  */
 export function mount( id, View, options = {} ) {
@@ -24,7 +25,9 @@ export function mount( id, View, options = {} ) {
 	if ( ! el ) {
 		return null;
 	}
-	el.classList.add( 'banco-app' );
+	if ( options.appClass !== false ) {
+		el.classList.add( 'banco-app' );
+	}
 	const root = createRoot( el );
 	root.render( h( View, options.props || null ) );
 

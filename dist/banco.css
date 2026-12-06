@@ -150,6 +150,18 @@ svg.banco-icon,
   margin-right: 0;
 }
 
+/* Codes, hashes, table names: fixed width. */
+.banco-app .is-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.banco-app .is-mono textarea,
+.banco-app textarea.is-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
 /* Header -------------------------------------------------------------------- */
 .banco-header {
   background: var(--banco-card);
@@ -535,6 +547,16 @@ svg.banco-icon,
   width: 16px;
 }
 
+/* WordPress's panels (PanelBody) keep their toggle: a full-width row, the title on the left. */
+.banco-app .components-panel__body-toggle.components-button {
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.banco-app .components-menu-item__button.components-button {
+  justify-content: flex-start;
+}
+
 /* Cards --------------------------------------------------------------------- */
 .banco-card {
   background: var(--banco-card);
@@ -569,6 +591,7 @@ a.banco-card:focus-visible {
 }
 
 .banco-card__head {
+  justify-content: space-between;
   align-items: flex-start;
   display: flex;
   gap: 14px;
@@ -679,6 +702,11 @@ a.banco-card:focus-visible {
   background: var(--banco-card);
 }
 
+/* Reloading: what is shown stays, dimmed, until the new data arrives. */
+.banco-card.is-loading {
+  opacity: 0.55;
+}
+
 /* Grids --------------------------------------------------------------------- */
 .banco-grid {
   display: grid;
@@ -695,6 +723,16 @@ a.banco-card:focus-visible {
   margin-bottom: 20px;
 }
 
+/* Four columns: a row of four figures above the cards (Agenda). */
+.banco-dashboard.is-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1400px) {
+  .banco-dashboard.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .banco-grid > .banco-card,
 .banco-dashboard > .banco-card {
   margin: 0;
@@ -951,22 +989,26 @@ a.banco-stat.is-accent:focus {
   width: 6px;
 }
 
-.banco-badge.is-good {
+.banco-badge.is-good,
+.banco-badge.is-sent {
   background: var(--banco-green-soft);
   color: var(--banco-green);
 }
 
-.banco-badge.is-warn {
+.banco-badge.is-warn,
+.banco-badge.is-sending {
   background: var(--banco-amber-soft);
   color: var(--banco-amber);
 }
 
-.banco-badge.is-bad {
+.banco-badge.is-bad,
+.banco-badge.is-cancelled {
   background: var(--banco-red-soft);
   color: var(--banco-red);
 }
 
-.banco-badge.is-info {
+.banco-badge.is-info,
+.banco-badge.is-scheduled {
   background: var(--banco-blue-soft);
   color: var(--banco-blue);
 }
@@ -976,6 +1018,7 @@ a.banco-stat.is-accent:focus {
   color: var(--banco-brand);
 }
 
+/* is-sent, is-sending, is-scheduled, is-cancelled: the publishing statuses the plugins name their badges by (is-draft is the plain badge). */
 /* A status with a colour of its own (Agenda's statuses, chosen per site): --status. */
 .banco-status-badge {
   background: color-mix(in srgb, var(--status, #50575e) 12%, #fff);
@@ -1082,6 +1125,26 @@ a.banco-stat.is-accent:focus {
   width: 44px;
 }
 
+.banco-badge.is-draft {
+  background: #eef0f2;
+  color: #50575e;
+}
+
+/* A tag that switches a filter on and off. */
+.banco-tag.is-toggle {
+  cursor: pointer;
+}
+
+.banco-tag.is-toggle:hover {
+  background: #e2e4e7;
+}
+
+.banco-tag.is-on,
+.banco-tag.is-on:hover {
+  background: var(--banco-brand);
+  color: #fff;
+}
+
 /* Lists --------------------------------------------------------------------- */
 .banco-mini-list {
   list-style: none;
@@ -1145,6 +1208,21 @@ a.banco-stat.is-accent:focus {
   display: block;
   font-size: 13px;
   margin-top: 2px;
+}
+
+.banco-mini-list a:not(:has(> .banco-mini-list__main)) {
+  display: block;
+}
+
+.banco-mini-list a:not(:has(> .banco-mini-list__main)) .banco-mini-list__title {
+  margin-bottom: 2px;
+}
+
+.banco-mini-list a:not(:has(> .banco-mini-list__main)) .banco-mini-list__meta {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
 }
 
 .banco-mini-list__chevron {
@@ -1287,6 +1365,10 @@ a.banco-stat.is-accent:focus {
   border-top: 0;
 }
 
+.banco-mini-list .banco-progress {
+  margin-top: 8px;
+}
+
 /* Tables -------------------------------------------------------------------- */
 /* The table scrolls inside its card, never the page. */
 .banco-table-scroll {
@@ -1379,6 +1461,10 @@ a.banco-stat.is-accent:focus {
   text-align: right;
   width: 1%;
 }
+.banco-table .is-actions .banco-buttons {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
 
 .banco-table__actions {
   align-items: center;
@@ -1413,11 +1499,16 @@ a.banco-table__primary:hover {
 }
 
 .banco-table__secondary {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   color: var(--banco-faint);
-  display: block;
+  display: -webkit-box;
+  max-width: 70ch;
+  overflow: hidden;
   font-size: 13px;
   margin-top: 1px;
   overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .banco-table__muted {
@@ -1492,6 +1583,17 @@ a.banco-table__primary:hover {
   color: var(--banco-brand);
   font-weight: 600;
   margin-right: auto;
+}
+
+/* Not read yet: the row's name in bold (requests, reviews). */
+.banco-table tr.is-unread .banco-table__primary {
+  font-weight: 700;
+}
+
+/* Reloading: the rows stay, dimmed, until the new page arrives. */
+.banco-table.is-loading tbody {
+  opacity: 0.6;
+  transition: opacity 0.15s;
 }
 
 /* Toolbar, filters, search -------------------------------------------------- */
@@ -1586,6 +1688,15 @@ a.banco-table__primary:hover {
 .banco-search {
   max-width: 100%;
   width: 300px;
+}
+
+/* Selects and fields in a toolbar's side or a bulk bar keep a usable width. */
+.banco-toolbar__side .components-base-control {
+  min-width: 180px;
+}
+
+.banco-bulk .components-base-control {
+  min-width: 160px;
 }
 
 /* Pager --------------------------------------------------------------------- */
@@ -2084,6 +2195,12 @@ a.banco-table__primary:hover {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* A field across the whole row (an address, a long link). */
+.banco-fields--grid > .is-wide,
+.banco-fields--grid3 > .is-wide {
+  grid-column: 1/-1;
+}
+
 @media (max-width: 782px) {
   .banco-fields--grid,
   .banco-fields--grid3 {
@@ -2214,6 +2331,13 @@ a.banco-table__primary:hover {
   padding: 0 12px 0 10px;
 }
 
+/* The line only before a unit (giorni, https://): not before a select's chevron or a search's icons. */
+.banco-app .components-select-control .components-input-control__suffix,
+.banco-app .components-search-control .components-input-control__suffix,
+.banco-app .components-search-control .components-input-control__prefix {
+  border: 0;
+}
+
 .banco-app .components-input-base {
   gap: 0 !important;
 }
@@ -2265,14 +2389,19 @@ a.banco-table__primary:hover {
   color: var(--banco-muted);
 }
 
+/* WordPress indents the help of toggles and checkboxes with an inner span: under the label, not the control. */
 .banco-app .components-toggle-control .components-base-control__help,
 .banco-app .components-checkbox-control .components-base-control__help {
-  margin-left: 48px;
+  margin-left: 0;
   margin-top: 2px;
 }
 
-.banco-app .components-checkbox-control .components-base-control__help {
-  margin-left: 30px;
+.banco-app .components-toggle-control__help {
+  margin-inline-start: 50px;
+}
+
+.banco-app .components-checkbox-control__help {
+  margin-inline-start: 28px;
 }
 
 /* Errors: the border, the ring and a line in red, with what to do. */
@@ -2475,6 +2604,7 @@ a.banco-table__primary:hover {
 /* The row of a toggle or checkbox and its label. */
 .banco-control-row,
 .banco-app .components-toggle-control .components-flex,
+.banco-app .components-checkbox-control .components-flex,
 .banco-app .components-checkbox-control .components-base-control__field {
   align-items: center;
   display: flex;
@@ -2502,6 +2632,39 @@ a.banco-table__primary:hover {
   background: var(--banco-soft);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 13px;
+}
+
+/* ComboboxControl and FormTokenField: the same field, the border on their container. */
+.banco-app .components-combobox-control__suggestions-container,
+.banco-app .components-form-token-field__input-container {
+  background: var(--banco-card);
+  border: 1px solid var(--banco-field-border);
+  border-radius: 8px;
+  box-shadow: var(--banco-shadow-xs);
+  min-height: 40px;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.banco-app .components-combobox-control__suggestions-container:hover,
+.banco-app .components-form-token-field__input-container:hover {
+  border-color: var(--banco-field-hover);
+}
+
+.banco-app .components-combobox-control__suggestions-container:focus-within,
+.banco-app .components-form-token-field__input-container:focus-within {
+  border-color: var(--banco-brand);
+  box-shadow: var(--banco-ring);
+}
+
+.banco-app .components-combobox-control__input,
+.banco-app .components-form-token-field__input {
+  font-size: 14px !important;
+  min-height: 38px;
+  padding: 0 12px !important;
+}
+
+.banco-fields.is-disabled {
+  opacity: 0.55;
 }
 
 /* Segmented: two to four choices that switch a view ------------------------------ */
@@ -2807,6 +2970,26 @@ a.banco-table__primary:hover {
   text-align: right;
 }
 
+.banco-bars li:last-child {
+  margin-bottom: 0;
+}
+
+.banco-bars__label a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.banco-bars__label a:hover {
+  color: var(--banco-brand);
+  text-decoration: underline;
+}
+
+.banco-bars__value strong {
+  color: var(--banco-ink);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
 /* Progress -------------------------------------------------------------------- */
 .banco-progress-wrap {
   max-width: 360px;
@@ -3039,4 +3222,147 @@ a.banco-table__primary:hover {
   .banco-app .components-form-toggle .components-form-toggle__thumb {
     transition: none;
   }
+}
+/* Pages without React ---------------------------------------------------------
+   A settings page written in PHP (the Settings API, a plain <form>) with Banco's look:
+   the same header and cards, and plain HTML controls drawn like the React fields.
+
+   <div class="banco-php-fields">
+     <p class="banco-php-field">
+       <label for="x">Name</label>
+       <input type="text" id="x" name="…">
+       <span class="banco-php-field__help">What it is for.</span>
+     </p>
+   </div>
+   <p class="banco-php-actions"><button class="button button-primary">Save</button></p>  */
+.banco-php-fields {
+  display: grid;
+  gap: 20px;
+  max-width: 560px;
+}
+
+.banco-php-fields.is-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: none;
+}
+
+.banco-php-fields.is-grid > .is-wide {
+  grid-column: 1/-1;
+}
+
+@media (max-width: 782px) {
+  .banco-php-fields.is-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.banco-php-field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.banco-php-field > label,
+.banco-php-field__label {
+  color: var(--banco-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.banco-php-field input[type=text],
+.banco-php-field input[type=url],
+.banco-php-field input[type=email],
+.banco-php-field input[type=tel],
+.banco-php-field input[type=number],
+.banco-php-field input[type=password],
+.banco-php-field select,
+.banco-php-field textarea {
+  background: var(--banco-card);
+  border: 1px solid var(--banco-field-border);
+  border-radius: 8px;
+  box-shadow: var(--banco-shadow-xs);
+  box-sizing: border-box;
+  color: var(--banco-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  max-width: none;
+  min-height: 40px;
+  padding: 9px 12px;
+  transition: border-color 0.12s, box-shadow 0.12s;
+  width: 100%;
+}
+
+.banco-php-field select {
+  padding-right: 32px;
+}
+
+.banco-php-field input:hover,
+.banco-php-field select:hover,
+.banco-php-field textarea:hover {
+  border-color: var(--banco-field-hover);
+  color: var(--banco-ink);
+}
+
+.banco-php-field input:focus,
+.banco-php-field select:focus,
+.banco-php-field textarea:focus {
+  border-color: var(--banco-brand);
+  box-shadow: var(--banco-ring);
+  outline: none;
+}
+
+.banco-php-field input::placeholder,
+.banco-php-field textarea::placeholder {
+  color: var(--banco-faint);
+}
+
+.banco-php-field__help {
+  color: var(--banco-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.banco-php-field__check {
+  align-items: center;
+  display: flex;
+  font-size: 14px;
+  gap: 8px;
+}
+
+.banco-php-actions {
+  margin: 24px 0 0;
+}
+
+.banco-php-actions .button-primary {
+  background: var(--banco-brand);
+  border-color: var(--banco-brand);
+  border-radius: 8px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 18px;
+}
+
+.banco-php-actions .button-primary:hover,
+.banco-php-actions .button-primary:focus {
+  background: color-mix(in srgb, var(--banco-brand) 88%, #000);
+  border-color: color-mix(in srgb, var(--banco-brand) 88%, #000);
+}
+
+.banco-php-actions .button-primary:focus {
+  box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+/* A line to copy (a cron line, a shortcode). */
+.banco-code-line {
+  background: var(--banco-soft);
+  border-radius: 6px;
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  white-space: pre-wrap;
 }

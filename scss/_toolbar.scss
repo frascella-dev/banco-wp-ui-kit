@@ -93,3 +93,12 @@
 	max-width: 100%;
 	width: 300px;
 }
+
+/* Selects and fields in a toolbar's side or a bulk bar keep a usable width. */
+.banco-toolbar__side .components-base-control {
+	min-width: 180px;
+}
+
+.banco-bulk .components-base-control {
+	min-width: 160px;
+}

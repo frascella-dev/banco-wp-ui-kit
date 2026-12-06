@@ -24,7 +24,7 @@ shared these pieces by copy; Banco is the one copy they install.
 In the plugin, next to `@wordpress/scripts`:
 
 ```sh
-npm install github:frascella-dev/banco-wp-ui-kit#v0.1.0
+npm install github:frascella-dev/banco-wp-ui-kit#v0.2.0
 ```
 
 Pin a tag: a plugin moves to a new Banco version when it is ready, with its own release.
@@ -75,7 +75,11 @@ assets only on that page (`load-$hook`), `<body class="banco-screen firma-screen
 shared PHP library.
 
 **Pages without React** (Settings API, the Bottega «facts» pages): copy `dist/banco.css` into the
-plugin and enqueue it, with the same body classes.
+plugin (an npm script, `cp node_modules/@frascella-dev/banco-wp-ui-kit/dist/banco.css assets/`)
+and enqueue it on the page, with the same body classes. The markup is the kit's own (`banco-app`,
+`banco-header`, `banco-card`), the fields are plain HTML in `banco-php-fields` / `banco-php-field`
+(`is-grid` for two columns, `is-wide` for a whole row), the button in `banco-php-actions`. Put
+`<hr class="wp-header-end">` after the header: WordPress moves its notices («Settings saved») there.
 
 ## Components
 
@@ -110,6 +114,9 @@ filter rows scroll inside their own box, and `#wpbody-content` clips what is lef
 (`overflow-x: clip`, which keeps sticky elements working). `mount( id, View, { debug: true } )`
 logs any element that still sticks out.
 
+Views that draw their own `<div className="banco-app">` (the plugins moved from the copied kit)
+mount with `{ appClass: false }`: then `mount()` does not add the class to the root element.
+
 ## Words
 
 The kit's own words (Close, Page 2 of 5, Select all…) are built in, in English and Italian, chosen
@@ -123,7 +130,7 @@ configure( { strings: { close: __( 'Close', 'firma' ), page: ( p, n ) => sprintf
 
 ## Moving a plugin to Banco
 
-1. `npm install github:frascella-dev/banco-wp-ui-kit#v0.1.0`.
+1. `npm install github:frascella-dev/banco-wp-ui-kit#v0.2.0`.
 2. SCSS: `@use` Banco and set the brand; delete the plugin's copy of the kit's rules.
 3. JS: replace the local `components.js` pieces with Banco's and `createRoot` with `mount()`.
 4. PHP: body classes `banco-screen <plugin>-screen`, wrapper `wrap banco-wrap`.

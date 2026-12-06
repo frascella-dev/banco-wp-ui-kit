@@ -92,6 +92,11 @@
 .banco-table .is-actions {
 	text-align: right;
 	width: 1%;
+
+	.banco-buttons {
+		flex-wrap: nowrap;
+		justify-content: flex-end;
+	}
 }
 
 .banco-table__actions {
@@ -127,11 +132,16 @@ a.banco-table__primary:hover {
 }
 
 .banco-table__secondary {
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	color: var(--banco-faint);
-	display: block;
+	display: -webkit-box;
+	max-width: 70ch;
+	overflow: hidden;
 	font-size: 13px;
 	margin-top: 1px;
 	overflow-wrap: anywhere;
+	white-space: normal;
 }
 
 .banco-table__muted {
@@ -208,4 +218,15 @@ a.banco-table__primary:hover {
 	color: var(--banco-brand);
 	font-weight: 600;
 	margin-right: auto;
+}
+
+/* Not read yet: the row's name in bold (requests, reviews). */
+.banco-table tr.is-unread .banco-table__primary {
+	font-weight: 700;
+}
+
+/* Reloading: the rows stay, dimmed, until the new page arrives. */
+.banco-table.is-loading tbody {
+	opacity: 0.6;
+	transition: opacity 0.15s;
 }

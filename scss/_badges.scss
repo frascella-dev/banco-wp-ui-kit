@@ -33,22 +33,26 @@
 	width: 6px;
 }
 
-.banco-badge.is-good {
+.banco-badge.is-good,
+.banco-badge.is-sent {
 	background: var(--banco-green-soft);
 	color: var(--banco-green);
 }
 
-.banco-badge.is-warn {
+.banco-badge.is-warn,
+.banco-badge.is-sending {
 	background: var(--banco-amber-soft);
 	color: var(--banco-amber);
 }
 
-.banco-badge.is-bad {
+.banco-badge.is-bad,
+.banco-badge.is-cancelled {
 	background: var(--banco-red-soft);
 	color: var(--banco-red);
 }
 
-.banco-badge.is-info {
+.banco-badge.is-info,
+.banco-badge.is-scheduled {
 	background: var(--banco-blue-soft);
 	color: var(--banco-blue);
 }
@@ -57,6 +61,8 @@
 	background: var(--banco-brand-soft);
 	color: var(--banco-brand);
 }
+
+/* is-sent, is-sending, is-scheduled, is-cancelled: the publishing statuses the plugins name their badges by (is-draft is the plain badge). */
 
 /* A status with a colour of its own (Agenda's statuses, chosen per site): --status. */
 
@@ -163,4 +169,24 @@
 	font-size: 15px;
 	height: 44px;
 	width: 44px;
+}
+
+.banco-badge.is-draft {
+	background: #eef0f2;
+	color: #50575e;
+}
+
+/* A tag that switches a filter on and off. */
+.banco-tag.is-toggle {
+	cursor: pointer;
+}
+
+.banco-tag.is-toggle:hover {
+	background: #e2e4e7;
+}
+
+.banco-tag.is-on,
+.banco-tag.is-on:hover {
+	background: var(--banco-brand);
+	color: #fff;
 }

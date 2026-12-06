@@ -34,6 +34,7 @@ a.banco-card:focus-visible {
 }
 
 .banco-card__head {
+	justify-content: space-between;
 	align-items: flex-start;
 	display: flex;
 	gap: 14px;
@@ -143,4 +144,9 @@ a.banco-card:focus-visible {
 
 .banco-card--attention .banco-card__icon {
 	background: var(--banco-card);
+}
+
+/* Reloading: what is shown stays, dimmed, until the new data arrives. */
+.banco-card.is-loading {
+	opacity: 0.55;
 }

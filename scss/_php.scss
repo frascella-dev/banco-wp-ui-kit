@@ -1,0 +1,145 @@
+/* Pages without React ---------------------------------------------------------
+   A settings page written in PHP (the Settings API, a plain <form>) with Banco's look:
+   the same header and cards, and plain HTML controls drawn like the React fields.
+
+   <div class="banco-php-fields">
+     <p class="banco-php-field">
+       <label for="x">Name</label>
+       <input type="text" id="x" name="…">
+       <span class="banco-php-field__help">What it is for.</span>
+     </p>
+   </div>
+   <p class="banco-php-actions"><button class="button button-primary">Save</button></p>  */
+
+.banco-php-fields {
+	display: grid;
+	gap: 20px;
+	max-width: 560px;
+}
+
+.banco-php-fields.is-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	max-width: none;
+}
+
+.banco-php-fields.is-grid > .is-wide {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 782px) {
+	.banco-php-fields.is-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.banco-php-field {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+
+.banco-php-field > label,
+.banco-php-field__label {
+	color: var(--banco-ink);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.banco-php-field input[type="text"],
+.banco-php-field input[type="url"],
+.banco-php-field input[type="email"],
+.banco-php-field input[type="tel"],
+.banco-php-field input[type="number"],
+.banco-php-field input[type="password"],
+.banco-php-field select,
+.banco-php-field textarea {
+	background: var(--banco-card);
+	border: 1px solid var(--banco-field-border);
+	border-radius: 8px;
+	box-shadow: var(--banco-shadow-xs);
+	box-sizing: border-box;
+	color: var(--banco-ink);
+	font: inherit;
+	font-size: 14px;
+	line-height: 20px;
+	margin: 0;
+	max-width: none;
+	min-height: 40px;
+	padding: 9px 12px;
+	transition: border-color 0.12s, box-shadow 0.12s;
+	width: 100%;
+}
+
+.banco-php-field select {
+	padding-right: 32px;
+}
+
+.banco-php-field input:hover,
+.banco-php-field select:hover,
+.banco-php-field textarea:hover {
+	border-color: var(--banco-field-hover);
+	color: var(--banco-ink);
+}
+
+.banco-php-field input:focus,
+.banco-php-field select:focus,
+.banco-php-field textarea:focus {
+	border-color: var(--banco-brand);
+	box-shadow: var(--banco-ring);
+	outline: none;
+}
+
+.banco-php-field input::placeholder,
+.banco-php-field textarea::placeholder {
+	color: var(--banco-faint);
+}
+
+.banco-php-field__help {
+	color: var(--banco-muted);
+	font-size: 13px;
+	margin: 0;
+}
+
+.banco-php-field__check {
+	align-items: center;
+	display: flex;
+	font-size: 14px;
+	gap: 8px;
+}
+
+.banco-php-actions {
+	margin: 24px 0 0;
+}
+
+.banco-php-actions .button-primary {
+	background: var(--banco-brand);
+	border-color: var(--banco-brand);
+	border-radius: 8px;
+	font-weight: 600;
+	min-height: 40px;
+	padding: 0 18px;
+}
+
+.banco-php-actions .button-primary:hover,
+.banco-php-actions .button-primary:focus {
+	background: color-mix(in srgb, var(--banco-brand) 88%, #000);
+	border-color: color-mix(in srgb, var(--banco-brand) 88%, #000);
+}
+
+.banco-php-actions .button-primary:focus {
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+}
+
+/* A line to copy (a cron line, a shortcode). */
+.banco-code-line {
+	background: var(--banco-soft);
+	border-radius: 6px;
+	display: block;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+	margin: 8px 0 0;
+	overflow-wrap: anywhere;
+	padding: 8px 12px;
+	white-space: pre-wrap;
+}

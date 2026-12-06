@@ -1,6 +1,6 @@
 {
   "name": "@frascella-dev/banco-wp-ui-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Banco: the admin UI kit of the frascella.dev WordPress plugins. React components on @wordpress/components, one stylesheet, and the page contract that keeps the WordPress admin menu in place.",
   "license": "GPL-2.0-or-later",
   "author": "frascella.dev",

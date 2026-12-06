@@ -64,6 +64,22 @@
 	margin-top: 2px;
 }
 
+// A row written without __main (title, text and meta straight in the link) reads top to bottom.
+.banco-mini-list a:not(:has(> .banco-mini-list__main)) {
+	display: block;
+}
+
+.banco-mini-list a:not(:has(> .banco-mini-list__main)) .banco-mini-list__title {
+	margin-bottom: 2px;
+}
+
+.banco-mini-list a:not(:has(> .banco-mini-list__main)) .banco-mini-list__meta {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	margin-top: 6px;
+}
+
 .banco-mini-list__chevron {
 	align-self: center;
 	color: var(--banco-faint);
@@ -203,4 +219,8 @@
 .banco-details.is-rows > div:first-child dt,
 .banco-details.is-rows > div:first-child dd {
 	border-top: 0;
+}
+
+.banco-mini-list .banco-progress {
+	margin-top: 8px;
 }

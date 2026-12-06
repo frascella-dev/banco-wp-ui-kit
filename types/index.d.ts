@@ -31,7 +31,7 @@ export declare function t( key: string, ...args: unknown[] ): any;
 export declare function cx( ...names: unknown[] ): string;
 export declare function nf( n: unknown ): unknown;
 
-export interface MountOptions { props?: Record< string, unknown >; debug?: boolean }
+export interface MountOptions { props?: Record< string, unknown >; /** false when the views draw their own <div className="banco-app">. */ appClass?: boolean; debug?: boolean }
 /** Mounts a view on #id and keeps WordPress's admin menu pinned as on core pages. */
 export declare function mount( id: string, View: ( props: any ) => ReactNode, options?: MountOptions ): unknown;
 export declare function useLeaveWarning( dirty: boolean ): void;

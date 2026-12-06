@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.0 — 2026-12-06
+
+What moving the plugins onto Banco asked for.
+
+- **`mount( id, View, { appClass: false } )`** for views that draw their own `.banco-app`.
+- **Pages without React**: `banco-php-fields`, `banco-php-field` (plain inputs, selects and
+  textareas drawn like the React fields), `banco-php-actions`, `banco-code-line`.
+- **More of the plugins' looks**: a four-column dashboard (`is-four`); a field across the whole
+  row of a grid (`is-wide`); unread rows (`is-unread`); a table and a card dimmed while they
+  reload (`is-loading`); badges named by status (`is-sent`, `is-sending`, `is-scheduled`,
+  `is-cancelled`, `is-draft`); tags that switch a filter (`is-toggle`, `is-on`); `.is-mono`
+  for codes; mini-list rows without `__main` read top to bottom.
+- **Fixes**: help under toggles and checkboxes aligned with the label; no stray border in select
+  and search suffixes; Combobox and FormTokenField drawn like the other fields; actions in a table
+  row never wrap; a card's actions always on the right; secondary text in tables wraps on two
+  lines; WordPress's panel toggles and menu items keep their text on the left.
+
 ## 0.1.0 — 2026-12-06
 
 First release: the kit the plugins shared by copy, written once on top of `@wordpress/components`.
