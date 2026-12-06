@@ -19,6 +19,13 @@
 	padding-bottom: 48px;
 }
 
+/* #wpbody is positioned: what is placed absolutely inside the app (a hidden checkbox, a label for
+   screen readers) is laid out against it, past #wpbody-content's clip. On a phone that widened the
+   page (the browser widens its layout to the content). */
+.banco-screen #wpbody {
+	overflow-x: clip;
+}
+
 .banco-screen #wpbody-content > .notice,
 .banco-screen #wpbody-content > .update-nag {
 	margin: 16px var(--banco-gutter) 0;

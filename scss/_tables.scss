@@ -4,7 +4,18 @@
 
 .banco-table-scroll {
 	max-width: 100%;
+	position: relative;
 	overflow-x: auto;
+	overscroll-behavior-x: contain;
+}
+
+/* A table written by hand, without .banco-table-scroll around it, scrolls inside its parent all the
+   same: on a phone its columns never widen the page. */
+:where(.banco-app) :not(.banco-table-scroll):has(> table.banco-table) {
+	max-width: 100%;
+	position: relative;
+	overflow-x: auto;
+	overflow-y: hidden;
 	overscroll-behavior-x: contain;
 }
 
@@ -46,13 +57,12 @@
 	white-space: nowrap;
 }
 
-.banco-table th:first-child,
-.banco-table td:first-child {
+/* (0,1,1): above the base cell rule, at the level of a plugin's one-class override. */
+:where(.banco-table) :is(th, td):first-child {
 	padding-left: var(--banco-pad);
 }
 
-.banco-table th:last-child,
-.banco-table td:last-child {
+:where(.banco-table) :is(th, td):last-child {
 	padding-right: var(--banco-pad);
 }
 
@@ -196,8 +206,8 @@ a.banco-table__primary:hover {
 }
 
 @media (max-width: 782px) {
-	.banco-table th:nth-child(n + 3):not(.is-actions),
-	.banco-table td:nth-child(n + 3):not(.is-actions):not([colspan]) {
+	/* Low specificity on purpose: a plugin that draws its table as cards on phones wins. */
+	.banco-table :where(th:nth-child(n + 3):not(.is-actions), td:nth-child(n + 3):not(.is-actions):not([colspan])) {
 		display: none;
 	}
 }

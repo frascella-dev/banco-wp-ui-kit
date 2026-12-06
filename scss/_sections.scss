@@ -63,10 +63,10 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
+	/* The sections wrap to as many rows as they need: none hides past the edge. */
 	.banco-side {
 		flex-direction: row;
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
+		flex-wrap: wrap;
 		position: static;
 	}
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 — 2026-12-06
+
+- **Phones: the page never gets wider than the screen.** A table written by hand (without
+  `.banco-table-scroll`) scrolls inside its parent; `#wpbody` clips too, so what is placed
+  absolutely inside the app can no longer widen the layout the phone's browser draws.
+- **Sections wrap** on narrow screens (≤960px) instead of scrolling sideways out of sight.
+- **Lower specificity** for the table's phone columns and its first and last cell padding: a
+  plugin's one-class override wins.
+
 ## 0.2.0 — 2026-12-06
 
 What moving the plugins onto Banco asked for.
