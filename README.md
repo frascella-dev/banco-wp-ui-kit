@@ -24,7 +24,7 @@ shared these pieces by copy; Banco is the one copy they install.
 In the plugin, next to `@wordpress/scripts`:
 
 ```sh
-npm install github:frascella-dev/banco-wp-ui-kit#v0.2.1
+npm install github:frascella-dev/banco-wp-ui-kit#v0.2.2
 ```
 
 Pin a tag: a plugin moves to a new Banco version when it is ready, with its own release.
@@ -130,7 +130,7 @@ configure( { strings: { close: __( 'Close', 'firma' ), page: ( p, n ) => sprintf
 
 ## Moving a plugin to Banco
 
-1. `npm install github:frascella-dev/banco-wp-ui-kit#v0.2.1`.
+1. `npm install github:frascella-dev/banco-wp-ui-kit#v0.2.2`.
 2. SCSS: `@use` Banco and set the brand; delete the plugin's copy of the kit's rules.
 3. JS: replace the local `components.js` pieces with Banco's and `createRoot` with `mount()`.
 4. PHP: body classes `banco-screen <plugin>-screen`, wrapper `wrap banco-wrap`.

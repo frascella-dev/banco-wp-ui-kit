@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2 — 2026-12-06
+
+- **Checkboxes: the mark in the middle.** WordPress 7.1 centres CheckboxControl's mark with a
+  transform that Banco's position added to: the tick sat 5px up and left. It is now centred,
+  white and filled, as WordPress draws it.
+- **Checkboxes written by hand** (a table's row selection, a setting) look like CheckboxControl's:
+  18px, the plugin's colour when ticked, the same mark; no longer WordPress's blue 16px box.
+
 ## 0.2.1 — 2026-12-06
 
 - **Phones: the page never gets wider than the screen.** A table written by hand (without
