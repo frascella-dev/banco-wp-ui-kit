@@ -26,6 +26,7 @@ Every control drawn by Banco, none left to the browser.
   widened the table); `EmptyRow` for tables written as markup; `<Empty compact>`; `Pager` draws
   nothing when there is nothing to page.
 - **Card heads on phones**: the actions (a Segmented) go under the title instead of on top of it.
+- **Mono fields** (`TextField mono`, `TextareaField mono`): only what is typed is in a fixed-width font, no longer the label and the help.
 - `npm run build` builds `dist/banco.js` too (esbuild); the demo has a *Campi* tab, a page without
   React and `npm test` (keys, mouse, a submitted form, axe).
 

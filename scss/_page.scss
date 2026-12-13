@@ -90,12 +90,14 @@ svg.banco-icon,
 	margin-right: 0;
 }
 
-/* Codes, hashes, table names: fixed width. */
-.banco-app .is-mono {
+/* Codes, hashes, table names: fixed width. On a field (TextField mono) only what is typed: its
+   label and help stay in the page's font. */
+.banco-app .is-mono:not(.components-base-control) {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 13px;
 }
 
+.banco-app .components-base-control.is-mono input,
 .banco-app .is-mono textarea,
 .banco-app textarea.is-mono {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
