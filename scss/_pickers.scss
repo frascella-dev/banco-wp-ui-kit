@@ -1,0 +1,701 @@
+/* Fields Banco draws itself: select, date, time, number, colour, file ----------------
+   The same box as every field (40px, 8px corners, the 3:1 border, the brand at focus). Their
+   panels (the list, the calendar, the times) open in <body>, fixed under the field: these rules
+   are not scoped to .banco-app, the class names are Banco's own. */
+
+.banco-field__help {
+	color: var(--banco-muted);
+	font-size: 12.5px;
+	line-height: 1.45;
+	margin: 6px 0 0;
+}
+
+.banco-field.is-bare,
+.banco-php-control {
+	display: block;
+	min-width: 0;
+}
+
+/* Select: the closed field ------------------------------------------------------------ */
+
+.banco-select__button {
+	align-items: center;
+	appearance: none;
+	background: var(--banco-card);
+	border: 1px solid var(--banco-field-border);
+	border-radius: 8px;
+	box-shadow: var(--banco-shadow-xs);
+	box-sizing: border-box;
+	color: var(--banco-ink);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-size: 14px;
+	gap: 8px;
+	line-height: 20px;
+	margin: 0;
+	min-height: 40px;
+	padding: 9px 10px 9px 12px;
+	text-align: left;
+	transition: border-color 0.12s, box-shadow 0.12s;
+	width: 100%;
+}
+
+.banco-select__button:hover:not(:disabled),
+.banco-select__button.is-demo-hover {
+	border-color: var(--banco-field-hover);
+}
+
+.banco-select__button:focus,
+.banco-select__button[aria-expanded="true"],
+.banco-select__button.is-demo-focus {
+	border-color: var(--banco-brand);
+	box-shadow: var(--banco-ring);
+	outline: none;
+}
+
+.banco-select__value {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.banco-select__placeholder {
+	color: var(--banco-faint);
+}
+
+.banco-select__chevron {
+	color: var(--banco-muted);
+	flex: none;
+	transition: transform 0.15s ease;
+}
+
+.banco-select__button[aria-expanded="true"] .banco-select__chevron {
+	transform: rotate(180deg);
+}
+
+.banco-select__count {
+	background: var(--banco-brand-soft);
+	border-radius: 999px;
+	color: var(--banco-brand);
+	flex: none;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 20px;
+	min-width: 20px;
+	padding: 0 6px;
+	text-align: center;
+}
+
+.banco-select__button:disabled {
+	background: var(--banco-soft);
+	border-color: var(--banco-line-strong);
+	box-shadow: none;
+	color: var(--banco-faint);
+	cursor: not-allowed;
+}
+
+.banco-select.is-compact .banco-select__button {
+	font-size: 13px;
+	min-height: 32px;
+	padding: 5px 8px 5px 10px;
+}
+
+.has-error .banco-select__button {
+	border-color: var(--banco-red);
+}
+
+.has-error .banco-select__button:focus {
+	box-shadow: var(--banco-ring-error);
+}
+
+/* Select: the open list ------------------------------------------------------------------- */
+
+.banco-listbox {
+	-webkit-font-smoothing: antialiased;
+	background: var(--banco-card, #fff);
+	border: 1px solid var(--banco-line, #e2e4e7);
+	border-radius: 10px;
+	box-shadow: var(--banco-shadow-lg);
+	box-sizing: border-box;
+	color: var(--banco-ink, #1e1e1e);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-size: 14px;
+	line-height: 20px;
+	list-style: none;
+	margin: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 4px;
+	z-index: 1000001;
+}
+
+.banco-listbox:focus {
+	outline: none;
+}
+
+.banco-listbox__option {
+	align-items: center;
+	border-radius: 6px;
+	box-sizing: border-box;
+	cursor: pointer;
+	display: flex;
+	gap: 10px;
+	margin: 0;
+	min-height: 36px;
+	padding: 8px 8px 8px 10px;
+}
+
+.banco-listbox__label {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.banco-listbox__hint {
+	color: var(--banco-muted);
+	display: block;
+	font-size: 12.5px;
+	font-weight: 400;
+}
+
+.banco-listbox__check {
+	color: var(--banco-brand);
+	flex: none;
+	visibility: hidden;
+}
+
+.banco-listbox__option[aria-selected="true"] {
+	font-weight: 600;
+}
+
+.banco-listbox__option[aria-selected="true"] .banco-listbox__check {
+	visibility: visible;
+}
+
+/* The option the keys (or the pointer) are on: the plugin's colour, as WordPress's lists do. */
+.banco-listbox__option.is-active {
+	background: var(--banco-brand);
+	color: #fff;
+}
+
+.banco-listbox__option.is-active .banco-listbox__check,
+.banco-listbox__option.is-active .banco-listbox__hint {
+	color: #fff;
+}
+
+.banco-listbox__option[aria-disabled="true"] {
+	color: var(--banco-faint);
+	cursor: not-allowed;
+	font-weight: 400;
+}
+
+.banco-listbox.is-compact .banco-listbox__option {
+	font-size: 13px;
+	min-height: 32px;
+	padding-bottom: 6px;
+	padding-top: 6px;
+}
+
+/* A typed field with a button: date, time, number, colour ---------------------------- */
+
+.banco-input {
+	align-items: stretch;
+	background: var(--banco-card);
+	border: 1px solid var(--banco-field-border);
+	border-radius: 8px;
+	box-shadow: var(--banco-shadow-xs);
+	box-sizing: border-box;
+	display: flex;
+	min-height: 40px;
+	transition: border-color 0.12s, box-shadow 0.12s;
+	width: 100%;
+}
+
+.banco-input:hover {
+	border-color: var(--banco-field-hover);
+}
+
+.banco-input:focus-within,
+.banco-input:has(.is-demo-focus) {
+	border-color: var(--banco-brand);
+	box-shadow: var(--banco-ring);
+}
+
+.banco-input__inner {
+	align-items: stretch;
+	display: flex;
+	flex: 1;
+	min-width: 0;
+}
+
+/* Two classes: above WordPress's input[type="text"] and its focus ring. */
+.banco-input .banco-input__control,
+.banco-input .banco-input__control:focus {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: none;
+	box-sizing: border-box;
+	color: var(--banco-ink);
+	flex: 1;
+	font: inherit;
+	font-size: 14px;
+	line-height: 20px;
+	margin: 0;
+	min-height: 38px;
+	min-width: 0;
+	outline: none;
+	padding: 9px 12px;
+	width: 100%;
+}
+
+.banco-input .banco-input__control::placeholder {
+	color: var(--banco-faint);
+}
+
+.banco-input .banco-input__control.is-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+}
+
+.banco-input__affix {
+	align-items: center;
+	border-right: 1px solid var(--banco-line);
+	color: var(--banco-muted);
+	display: flex;
+	font-size: 14px;
+	padding: 0 10px 0 12px;
+	white-space: nowrap;
+}
+
+.banco-input__affix.is-suffix {
+	border-left: 1px solid var(--banco-line);
+	border-right: 0;
+	padding: 0 12px 0 10px;
+}
+
+.banco-input__button {
+	align-items: center;
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-radius: 6px;
+	color: var(--banco-muted);
+	cursor: pointer;
+	display: inline-flex;
+	flex: none;
+	justify-content: center;
+	margin: 4px;
+	padding: 0;
+	width: 32px;
+}
+
+.banco-input__button:hover:not(:disabled) {
+	background: var(--banco-soft);
+	color: var(--banco-ink);
+}
+
+.banco-input__button:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: 0;
+}
+
+.banco-input__button[aria-expanded="true"] {
+	background: var(--banco-brand-soft);
+	color: var(--banco-brand);
+}
+
+.banco-input__button:disabled {
+	cursor: default;
+	opacity: 0.4;
+}
+
+.banco-input.is-disabled,
+.banco-input.is-readonly {
+	background: var(--banco-soft);
+	box-shadow: none;
+}
+
+.banco-input.is-disabled {
+	border-color: var(--banco-line-strong);
+}
+
+.banco-input.is-disabled .banco-input__control {
+	color: var(--banco-faint);
+	cursor: not-allowed;
+}
+
+.banco-input.is-readonly:hover {
+	border-color: var(--banco-field-border);
+}
+
+.has-error .banco-input {
+	border-color: var(--banco-red);
+}
+
+.has-error .banco-input:focus-within {
+	box-shadow: var(--banco-ring-error);
+}
+
+.is-compact .banco-input {
+	min-height: 32px;
+}
+
+.is-compact .banco-input .banco-input__control {
+	font-size: 13px;
+	min-height: 30px;
+	padding: 5px 10px;
+}
+
+.is-compact .banco-input__button {
+	margin: 3px;
+	width: 26px;
+}
+
+/* Number: − and + in place of the browser's arrows (the arrow keys still step). */
+
+.banco-number__steps {
+	border-left: 1px solid var(--banco-line);
+	display: flex;
+}
+
+.banco-number__steps .banco-input__button {
+	width: 30px;
+}
+
+.banco-number__steps .banco-input__button + .banco-input__button {
+	margin-left: 0;
+}
+
+.banco-input input[type="number"] {
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+.banco-input input[type="number"]::-webkit-inner-spin-button,
+.banco-input input[type="number"]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* Date and time under one label. */
+
+.banco-datetime {
+	border: 0;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+.banco-datetime > legend {
+	float: none;
+	padding: 0;
+}
+
+.banco-datetime__row {
+	display: grid;
+	gap: 8px 12px;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.banco-app .banco-datetime__row .banco-field__label,
+.banco-datetime__row .banco-field__label {
+	color: var(--banco-muted) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	margin-bottom: 4px !important;
+}
+
+/* Colour: the swatch (the system's picker) and the code. */
+
+.banco-color .banco-input {
+	align-items: center;
+}
+
+.banco-color__swatch {
+	appearance: none;
+	background: none;
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+	flex: none;
+	height: 28px;
+	margin: 0 0 0 6px;
+	padding: 0;
+	width: 28px;
+}
+
+.banco-color__swatch::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.banco-color__swatch::-webkit-color-swatch {
+	border: 1px solid rgba(0, 0, 0, 0.18);
+	border-radius: 6px;
+}
+
+.banco-color__swatch::-moz-color-swatch {
+	border: 1px solid rgba(0, 0, 0, 0.18);
+	border-radius: 6px;
+}
+
+.banco-color__swatch:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: 2px;
+}
+
+/* File: the browser's button drawn as Banco's secondary button. */
+
+.banco-file__input,
+.banco-php-field > input[type="file"] {
+	color: var(--banco-muted);
+	font: inherit;
+	font-size: 13px;
+	max-width: 100%;
+}
+
+.banco-file__input::file-selector-button,
+.banco-php-field > input[type="file"]::file-selector-button {
+	appearance: none;
+	background: var(--banco-card);
+	border: 1px solid var(--banco-field-border);
+	border-radius: 8px;
+	color: var(--banco-ink);
+	cursor: pointer;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	height: 40px;
+	margin-right: 12px;
+	padding: 0 16px;
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.banco-file__input:hover::file-selector-button,
+.banco-php-field > input[type="file"]:hover::file-selector-button {
+	border-color: var(--banco-field-hover);
+}
+
+.banco-file__input:focus-visible,
+.banco-php-field > input[type="file"]:focus-visible {
+	outline: none;
+}
+
+.banco-file__input:focus-visible::file-selector-button,
+.banco-php-field > input[type="file"]:focus-visible::file-selector-button {
+	border-color: var(--banco-brand);
+	box-shadow: var(--banco-ring);
+}
+
+/* The panels: a calendar, the times ------------------------------------------------------ */
+
+.banco-picker {
+	-webkit-font-smoothing: antialiased;
+	background: var(--banco-card, #fff);
+	border: 1px solid var(--banco-line, #e2e4e7);
+	border-radius: 12px;
+	box-shadow: var(--banco-shadow-lg);
+	box-sizing: border-box;
+	color: var(--banco-ink, #1e1e1e);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-size: 14px;
+	line-height: 20px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 12px;
+	z-index: 1000001;
+}
+
+.banco-picker__arrow {
+	align-items: center;
+	appearance: none;
+	background: transparent;
+	border: 1px solid var(--banco-line);
+	border-radius: 8px;
+	color: var(--banco-ink);
+	cursor: pointer;
+	display: inline-flex;
+	flex: none;
+	height: 32px;
+	justify-content: center;
+	padding: 0;
+	width: 32px;
+}
+
+.banco-picker__arrow:hover:not(:disabled) {
+	background: var(--banco-soft);
+	border-color: var(--banco-field-border);
+}
+
+.banco-picker__arrow:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: 1px;
+}
+
+.banco-picker__arrow:disabled {
+	cursor: default;
+	opacity: 0.35;
+}
+
+.banco-calendar {
+	width: 304px;
+}
+
+.banco-calendar__head {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+.banco-calendar__month {
+	flex: 1;
+	font-size: 14px;
+	font-weight: 600;
+	margin: 0;
+	text-align: center;
+}
+
+.banco-calendar__month::first-letter {
+	text-transform: uppercase;
+}
+
+.banco-calendar__grid {
+	border-collapse: collapse;
+	table-layout: fixed;
+	width: 100%;
+}
+
+.banco-calendar__grid th {
+	color: var(--banco-muted);
+	font-size: 12px;
+	font-weight: 600;
+	height: 28px;
+	padding: 0;
+	text-align: center;
+}
+
+.banco-calendar__grid abbr {
+	text-decoration: none;
+}
+
+.banco-calendar__grid td {
+	padding: 1px;
+	text-align: center;
+}
+
+.banco-calendar__day {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-radius: 8px;
+	color: var(--banco-ink);
+	cursor: pointer;
+	font: inherit;
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	height: 38px;
+	padding: 0;
+	width: 100%;
+}
+
+.banco-calendar__day:hover {
+	background: var(--banco-soft);
+}
+
+.banco-calendar__day:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: -2px;
+}
+
+/* Today: in the plugin's colour, in bold. */
+.banco-calendar__day[aria-current="date"] {
+	color: var(--banco-brand);
+	font-weight: 700;
+}
+
+.banco-calendar__day[aria-pressed="true"],
+.banco-calendar__day[aria-pressed="true"]:hover {
+	background: var(--banco-brand);
+	color: #fff;
+	font-weight: 600;
+}
+
+.banco-calendar__day[aria-pressed="true"]:focus-visible {
+	outline-color: var(--banco-ink);
+	outline-offset: 1px;
+}
+
+/* Days and times that cannot be chosen: there, struck through, faint. */
+.banco-calendar__day[aria-disabled="true"],
+.banco-times__time[aria-disabled="true"] {
+	background: none;
+	color: var(--banco-faint);
+	cursor: not-allowed;
+	font-weight: 400;
+	opacity: 0.6;
+	text-decoration: line-through;
+}
+
+.banco-times {
+	width: 304px;
+}
+
+.banco-times__group {
+	color: var(--banco-muted);
+	font-size: 12px;
+	font-weight: 600;
+	margin: 12px 2px 6px;
+}
+
+.banco-times__group:first-child {
+	margin-top: 0;
+}
+
+.banco-times__grid {
+	display: grid;
+	gap: 4px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.banco-times__time {
+	appearance: none;
+	background: var(--banco-card, #fff);
+	border: 1px solid var(--banco-line);
+	border-radius: 8px;
+	color: var(--banco-ink);
+	cursor: pointer;
+	font: inherit;
+	font-size: 13.5px;
+	font-variant-numeric: tabular-nums;
+	height: 36px;
+	padding: 0;
+}
+
+.banco-times__time:hover {
+	border-color: var(--banco-field-hover);
+}
+
+.banco-times__time:focus-visible {
+	outline: 2px solid var(--banco-brand);
+	outline-offset: 1px;
+}
+
+.banco-times__time[aria-pressed="true"] {
+	background: var(--banco-brand);
+	border-color: var(--banco-brand);
+	color: #fff;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.banco-select__chevron,
+	.banco-select__button,
+	.banco-input {
+		transition: none;
+	}
+}

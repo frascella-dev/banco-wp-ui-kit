@@ -3,6 +3,10 @@
  */
 import { createElement as h, Children, useRef } from '@wordpress/element';
 
+import { configure, nf, t } from './strings';
+
+export { configure, nf, t };
+
 /** Props every @wordpress/components control gets: no bottom margin, 40px. */
 export const common = { __nextHasNoMarginBottom: true, __next40pxDefaultSize: true };
 
@@ -10,14 +14,6 @@ export function cx( ...names ) {
 	return names.filter( Boolean ).join( ' ' );
 }
 
-const pageLang = () => ( typeof document !== 'undefined' && document.documentElement.lang ) || 'en';
-
-let locale = null;
-
-/** A number in the site's language (1.284 in Italian); anything else as it is. */
-export function nf( n ) {
-	return typeof n === 'number' ? n.toLocaleString( locale || pageLang() ) : n;
-}
 
 /** Children with slot="name" taken out, the rest kept in order. */
 export function slots( children ) {
@@ -44,102 +40,6 @@ export function useId( prefix ) {
 	return ref.current;
 }
 
-/* Strings ---------------------------------------------------------------------------- *
- * The kit's own words (Close, Page 2 of 5…). English and Italian are built in and picked from
- * <html lang>; configure( { strings } ) replaces any of them, e.g. with the plugin's __() calls.
- */
-
-const STRINGS = {
-	en: {
-		close: 'Close',
-		actions: 'Actions',
-		moreActions: 'More actions',
-		selectAll: 'Select all',
-		selectRow: 'Select',
-		noResults: 'No results',
-		selected: ( n ) => ( n === 1 ? '1 selected' : `${ nf( n ) } selected` ),
-		clearSelection: 'Clear selection',
-		bulkRegion: 'Actions on the selected rows',
-		search: 'Search',
-		searchPlaceholder: 'Search…',
-		range: ( from, to, total ) => [ `${ nf( from ) }–${ nf( to ) }`, ` of ${ nf( total ) }` ],
-		page: ( p, n ) => `Page ${ p } of ${ n }`,
-		prevPage: 'Previous page',
-		nextPage: 'Next page',
-		remove: ( what ) => `Remove ${ what }`,
-		loading: 'Loading…',
-		unsaved: 'Unsaved changes',
-		optional: '(optional)',
-		copy: 'Copy',
-		copied: 'Copied',
-		checkGood: 'OK',
-		checkRecommended: 'Recommended',
-		checkCritical: 'To fix',
-		preview: 'Preview',
-		previewFrame: 'Preview',
-		previewWidth: 'Preview width',
-		desktop: 'Desktop',
-		phone: 'Phone',
-		language: 'Language',
-	},
-	it: {
-		close: 'Chiudi',
-		actions: 'Azioni',
-		moreActions: 'Altre azioni',
-		selectAll: 'Seleziona tutte',
-		selectRow: 'Seleziona',
-		noResults: 'Nessun risultato',
-		selected: ( n ) => ( n === 1 ? '1 selezionata' : `${ nf( n ) } selezionate` ),
-		clearSelection: 'Deseleziona',
-		bulkRegion: 'Azioni sulle righe selezionate',
-		search: 'Cerca',
-		searchPlaceholder: 'Cerca…',
-		range: ( from, to, total ) => [ `${ nf( from ) }–${ nf( to ) }`, ` di ${ nf( total ) }` ],
-		page: ( p, n ) => `Pagina ${ p } di ${ n }`,
-		prevPage: 'Pagina precedente',
-		nextPage: 'Pagina successiva',
-		remove: ( what ) => `Togli ${ what }`,
-		loading: 'Caricamento…',
-		unsaved: 'Modifiche non salvate',
-		optional: '(facoltativo)',
-		copy: 'Copia',
-		copied: 'Copiato',
-		checkGood: 'A posto',
-		checkRecommended: 'Consigliato',
-		checkCritical: 'Da sistemare',
-		preview: 'Anteprima',
-		previewFrame: 'Anteprima',
-		previewWidth: 'Larghezza dell’anteprima',
-		desktop: 'Desktop',
-		phone: 'Telefono',
-		language: 'Lingua',
-	},
-};
-
-let overrides = {};
-
-/**
- * Sets the kit's words and number locale for this page.
- *
- * @param {Object} options
- * @param {Object} [options.strings] Any key of the built-in tables: a string, or a function for the counted ones.
- * @param {string} [options.locale]  For numbers, e.g. 'it-IT'. Default: <html lang>.
- */
-export function configure( { strings, locale: loc } = {} ) {
-	if ( strings ) {
-		overrides = { ...overrides, ...strings };
-	}
-	if ( loc ) {
-		locale = loc;
-	}
-}
-
-/** One of the kit's words; the counted ones take their numbers. */
-export function t( key, ...args ) {
-	const table = STRINGS[ pageLang().slice( 0, 2 ).toLowerCase() ] || STRINGS.en;
-	const v = key in overrides ? overrides[ key ] : table[ key ] ?? STRINGS.en[ key ];
-	return typeof v === 'function' ? v( ...args ) : v;
-}
 
 /* Icons ------------------------------------------------------------------------------ *
  * 24px grid, stroke 1.75, round caps, currentColor. By name: icon="plus" on Button.

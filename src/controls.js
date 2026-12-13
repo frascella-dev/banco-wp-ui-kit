@@ -12,7 +12,6 @@ import {
 	Modal as WPModal,
 	RadioControl,
 	SearchControl,
-	SelectControl,
 	Spinner as WPSpinner,
 	TextControl,
 	TextareaControl,
@@ -23,6 +22,7 @@ import {
 } from '@wordpress/components';
 
 import { common, cx, Icon, iconOf, slots, t, useId } from './core';
+import { NumberField } from './fields';
 
 export const Spinner = WPSpinner;
 
@@ -95,10 +95,15 @@ function withError( id, error, control ) {
 const errorProps = ( id, error ) => ( error ? { 'aria-invalid': true, 'aria-describedby': `${ id }-error` } : {} );
 
 /**
- * TextControl; with `prefix` or `suffix` (https://, giorni) InputControl.
+ * TextControl; with `prefix` or `suffix` (https://, giorni) InputControl; with type="number"
+ * Banco's NumberField (− and + instead of the browser's arrows).
  * `onChange` gets the value. `mono` for URLs and code; `optional` adds «(optional)» to the label.
  */
-export function TextField( { label, help, error, optional, mono, prefix, suffix, className, onChange, demoState, ...rest } ) {
+export function TextField( props ) {
+	return props.type === 'number' ? h( NumberField, props ) : h( TextInput, props );
+}
+
+function TextInput( { label, help, error, optional, mono, prefix, suffix, className, onChange, demoState, ...rest } ) {
 	const id = useId( 'banco-text' );
 	const classes = cx( className, mono && 'is-mono', error && 'has-error', demoState && `is-demo-${ demoState }` );
 	const shared = { ...rest, ...errorProps( id, error ), label: labelOf( label, optional ), help: error ? undefined : help, onChange: onChange || ( () => {} ) };
@@ -129,26 +134,6 @@ export function TextareaField( { label, help, error, optional, mono, rows = 4, c
 			help: error ? undefined : help,
 			onChange: onChange || ( () => {} ),
 			className: cx( className, mono && 'is-mono', error && 'has-error', demoState && `is-demo-${ demoState }` ),
-		} )
-	);
-}
-
-/** SelectControl. `options`: [{ value, label }]; `compact` for toolbars; `hideLabel` keeps it for screen readers. */
-export function SelectField( { label, help, error, optional, compact, hideLabel, className, onChange, ...rest } ) {
-	const id = useId( 'banco-select' );
-	return withError(
-		id,
-		error,
-		h( SelectControl, {
-			...common,
-			...rest,
-			...errorProps( id, error ),
-			size: compact ? 'compact' : undefined,
-			label: labelOf( label, optional ),
-			hideLabelFromVision: hideLabel,
-			help: error ? undefined : help,
-			onChange: onChange || ( () => {} ),
-			className: cx( className, error && 'has-error' ),
 		} )
 	);
 }

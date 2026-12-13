@@ -461,11 +461,7 @@ export function Table( { columns, rows = [], selectable, sort = {}, onSort, onSe
 						columns.map( ( c ) => h( 'td', { key: c.key, className: cellClass( c, mainKey ) }, cell( c, r[ c.key ], r ) ) )
 					)
 			  )
-			: h(
-					'tr',
-					{ className: 'banco-table__empty' },
-					h( 'td', { colSpan: columns.length + ( selectable ? 1 : 0 ) }, empty || h( Empty, { icon: 'search', title: t( 'noResults' ) } ) )
-			  );
+			: h( EmptyRow, { colSpan: columns.length + ( selectable ? 1 : 0 ) }, empty || h( Empty, { icon: 'search', title: t( 'noResults' ) } ) );
 	} else {
 		head = ( headProp || [] ).map( ( c, i ) => {
 			const col = typeof c === 'string' ? { label: c } : c;
@@ -492,6 +488,20 @@ export function Table( { columns, rows = [], selectable, sort = {}, onSort, onSe
 			h( 'thead', null, h( 'tr', null, head ) ),
 			h( 'tbody', null, body )
 		)
+	);
+}
+
+/**
+ * A table without rows: one row across all `colSpan` columns. Words (a string) are one line where
+ * the first column's text starts, wrapped on a phone; an element (Empty) is shown as it is.
+ * Table uses it for `empty`; a table written as markup puts it in its <tbody>.
+ */
+export function EmptyRow( { colSpan, children } ) {
+	const words = typeof children === 'string' || typeof children === 'number';
+	return h(
+		'tr',
+		{ className: 'banco-table__empty' },
+		h( 'td', { colSpan }, words ? h( 'p', { className: 'banco-table__none' }, children ) : children )
 	);
 }
 
@@ -545,6 +555,10 @@ export function Filters( { filters, value, onChange, label } ) {
 
 /** Under a long table: which rows, which page, the two arrows. */
 export function Pager( { page, total, perPage = 20, onChange } ) {
+	// Nothing to page through: the table says it is empty, the pager says nothing.
+	if ( ! total ) {
+		return null;
+	}
 	const from = total === 0 ? 0 : ( page - 1 ) * perPage + 1;
 	const to = Math.min( page * perPage, total );
 	const pages = Math.max( 1, Math.ceil( total / perPage ) );
@@ -856,12 +870,15 @@ export function Snackbar( { text, action, onAction, icon, dismissible = true, on
 	);
 }
 
-/** Nothing here yet: an icon, what will appear, and the action that fills it (children). */
-export function Empty( { icon, title, text, action, children } ) {
+/**
+ * Nothing here yet: an icon, what will appear, and the action that fills it (children).
+ * `compact`: one quiet line, for a card or a short list («Nothing in this period.»).
+ */
+export function Empty( { icon, title, text, action, compact, children } ) {
 	const kids = Children.toArray( children );
 	return h(
 		'div',
-		{ className: 'banco-empty' },
+		{ className: cx( 'banco-empty', compact && 'is-compact' ) },
 		icon && h( 'span', { className: 'banco-empty__icon' }, h( Icon, { name: icon } ) ),
 		h( 'p', { className: 'banco-empty__title' }, title ),
 		text && h( 'p', { className: 'banco-empty__text' }, text ),

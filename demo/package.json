@@ -2,9 +2,12 @@
   "name": "banco-demo",
   "private": true,
   "scripts": {
-    "build": "wp-scripts build src/index.js --output-path=build"
+    "build": "wp-scripts build src/index.js --output-path=build && node -e \"const fs=require('fs');fs.copyFileSync('../dist/banco.css','build/banco.css');fs.copyFileSync('../dist/banco.js','build/banco.js')\"",
+    "test": "node tests/fields.mjs"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^30.0.0"
+    "@wordpress/scripts": "^30.0.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.63.0"
   }
 }

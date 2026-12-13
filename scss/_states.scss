@@ -46,6 +46,35 @@
 	margin-top: 20px;
 }
 
+/* Compact: one quiet line in a card or a small list («Nothing in this period.»). */
+.banco-empty.is-compact {
+	padding: 28px 16px;
+}
+
+.banco-empty.is-compact .banco-empty__icon {
+	box-shadow: none;
+	height: 36px;
+	margin-bottom: 10px;
+	width: 36px;
+}
+
+.banco-empty.is-compact .banco-empty__icon .banco-icon {
+	height: 20px;
+	width: 20px;
+}
+
+.banco-empty.is-compact .banco-empty__title {
+	color: var(--banco-muted);
+	font-size: 14px;
+	font-weight: 400;
+	margin: 0;
+}
+
+.banco-empty.is-compact .banco-empty__text {
+	font-size: 13px;
+	margin-top: 2px;
+}
+
 .banco-loading {
 	align-items: center;
 	color: var(--banco-muted);

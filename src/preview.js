@@ -6,7 +6,8 @@
 import { createElement as h, Fragment, useEffect, useRef, useState } from '@wordpress/element';
 
 import { cx, t } from './core';
-import { SelectField, Segmented, Spinner } from './controls';
+import { Segmented, Spinner } from './controls';
+import { SelectField } from './fields';
 import { Dot } from './components';
 
 /**

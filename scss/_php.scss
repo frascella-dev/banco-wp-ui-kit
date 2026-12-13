@@ -9,7 +9,13 @@
        <span class="banco-php-field__help">What it is for.</span>
      </p>
    </div>
-   <p class="banco-php-actions"><button class="button button-primary">Save</button></p>  */
+   <p class="banco-php-actions"><button class="button button-primary">Save</button></p>
+
+   Every input is drawn here, also without JavaScript. With dist/banco.js (which needs
+   WordPress's wp-element) the selects, dates and times get Banco's list, calendar and times:
+   <input type="date" min="today" data-disabled-days="0 6">, <input type="time" min="09:00"
+   max="18:00" step="1800" data-disabled-times="13:00 13:30">. An error: aria-invalid="true" on
+   the input and a <span class="banco-php-field__error"> named by its aria-describedby. */
 
 .banco-php-fields {
 	display: grid;
@@ -33,6 +39,7 @@
 }
 
 .banco-php-field {
+	align-content: start;
 	display: grid;
 	gap: 6px;
 	margin: 0;
@@ -46,14 +53,20 @@
 	line-height: 1.4;
 }
 
-.banco-php-field input[type="text"],
-.banco-php-field input[type="url"],
-.banco-php-field input[type="email"],
-.banco-php-field input[type="tel"],
-.banco-php-field input[type="number"],
-.banco-php-field input[type="password"],
-.banco-php-field select,
-.banco-php-field textarea {
+.banco-php-field > input[type="text"],
+.banco-php-field > input[type="url"],
+.banco-php-field > input[type="email"],
+.banco-php-field > input[type="tel"],
+.banco-php-field > input[type="number"],
+.banco-php-field > input[type="password"],
+.banco-php-field > input[type="search"],
+.banco-php-field > input[type="date"],
+.banco-php-field > input[type="time"],
+.banco-php-field > input[type="datetime-local"],
+.banco-php-field > input[type="month"],
+.banco-php-field > input[type="week"],
+.banco-php-field > select,
+.banco-php-field > textarea {
 	background: var(--banco-card);
 	border: 1px solid var(--banco-field-border);
 	border-radius: 8px;
@@ -71,27 +84,105 @@
 	width: 100%;
 }
 
-.banco-php-field select {
-	padding-right: 32px;
+/* The select's own arrow, not the browser's nor WordPress's. */
+.banco-php-field > select:not([multiple]) {
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235f6368%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E");
+	background-position: right 10px center;
+	background-repeat: no-repeat;
+	background-size: 18px 18px;
+	cursor: pointer;
+	padding-right: 36px;
 }
 
-.banco-php-field input:hover,
-.banco-php-field select:hover,
-.banco-php-field textarea:hover {
+.banco-php-field > select[multiple] {
+	padding: 4px;
+}
+
+.banco-php-field > select[multiple] option {
+	border-radius: 6px;
+	padding: 6px 8px;
+}
+
+.banco-php-field > input::-webkit-calendar-picker-indicator {
+	cursor: pointer;
+	opacity: 0.6;
+}
+
+.banco-php-field > input:disabled,
+.banco-php-field > select:disabled,
+.banco-php-field > textarea:disabled {
+	background-color: var(--banco-soft);
+	border-color: var(--banco-line-strong);
+	box-shadow: none;
+	color: var(--banco-faint);
+	cursor: not-allowed;
+}
+
+.banco-php-field > input[readonly],
+.banco-php-field > textarea[readonly] {
+	background-color: var(--banco-soft);
+	box-shadow: none;
+}
+
+.banco-php-field > input[aria-invalid="true"],
+.banco-php-field > select[aria-invalid="true"],
+.banco-php-field > textarea[aria-invalid="true"] {
+	border-color: var(--banco-red);
+}
+
+.banco-php-field > input[aria-invalid="true"]:focus,
+.banco-php-field > select[aria-invalid="true"]:focus,
+.banco-php-field > textarea[aria-invalid="true"]:focus {
+	box-shadow: var(--banco-ring-error);
+}
+
+.banco-php-field__error {
+	color: var(--banco-red);
+	font-size: 12.5px;
+	line-height: 1.45;
+	margin: 0;
+}
+
+.banco-php-field__error::before {
+	content: "⚠ ";
+}
+
+/* Choices that go together (radios, checkboxes): a legend and one row each. */
+.banco-php-choices {
+	border: 0;
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+.banco-php-choices > legend {
+	color: var(--banco-ink);
+	font-size: 13px;
+	font-weight: 500;
+	margin-bottom: 6px;
+	padding: 0;
+}
+
+.banco-php-field > input:hover:not(:disabled):not([readonly]),
+.banco-php-field > select:hover:not(:disabled),
+.banco-php-field > textarea:hover:not(:disabled):not([readonly]) {
 	border-color: var(--banco-field-hover);
 	color: var(--banco-ink);
 }
 
-.banco-php-field input:focus,
-.banco-php-field select:focus,
-.banco-php-field textarea:focus {
+.banco-php-field > input:focus,
+.banco-php-field > select:focus,
+.banco-php-field > textarea:focus {
 	border-color: var(--banco-brand);
 	box-shadow: var(--banco-ring);
 	outline: none;
 }
 
-.banco-php-field input::placeholder,
-.banco-php-field textarea::placeholder {
+.banco-php-field > input::placeholder,
+.banco-php-field > textarea::placeholder {
 	color: var(--banco-faint);
 }
 
@@ -103,9 +194,11 @@
 
 .banco-php-field__check {
 	align-items: center;
+	color: var(--banco-ink);
+	cursor: pointer;
 	display: flex;
 	font-size: 14px;
-	gap: 8px;
+	gap: 10px;
 }
 
 .banco-php-actions {

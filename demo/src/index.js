@@ -13,7 +13,15 @@ import {
 	Card,
 	Chart,
 	Checks,
+	CheckboxField,
+	ColorField,
 	CopyField,
+	DateField,
+	DateTimeField,
+	EmptyRow,
+	FileField,
+	NumberField,
+	TimeField,
 	Dashboard,
 	Details,
 	Empty,
@@ -336,12 +344,77 @@ function States() {
 	);
 }
 
+const months = [ 'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre' ];
+
+function FieldsView() {
+	const [ f, setF ] = useState( { list: 'clienti', month: '', tags: [ 'news' ], day: '', from: '2026-12-15', time: '10:30', at: '', days: '30', price: '45.50', colour: '#4f3bd6', zone: 'Europe/Rome' } );
+	const set = ( k ) => ( v ) => setF( ( o ) => ( { ...o, [ k ]: v } ) );
+	const [ open, setOpen ] = useState( false );
+	const zones = [ 'Europe/Amsterdam', 'Europe/Berlin', 'Europe/Lisbon', 'Europe/London', 'Europe/Madrid', 'Europe/Paris', 'Europe/Rome', 'Europe/Vienna', 'Europe/Zurich', 'America/New_York', 'America/Los_Angeles', 'Asia/Tokyo' ];
+	return (
+		<>
+			<Card title="Scelte" subtitle="La lista si apre sotto il campo; tasti come in una select.">
+				<Fields grid>
+					<SelectField label="Lista di destinazione" value={ f.list } onChange={ set( 'list' ) } help="Gli iscritti di questa lista ricevono l’invio." options={ [ { value: 'clienti', label: 'Clienti' }, { value: 'eventi', label: 'Eventi' }, { value: 'prova', label: 'Prova (vuota)', disabled: true } ] } />
+					<SelectField label="Mese" placeholder="Scegli il mese" value={ f.month } onChange={ set( 'month' ) } options={ months.map( ( m, i ) => ( { value: String( i + 1 ), label: m } ) ) } />
+					<SelectField label="Etichette" multiple value={ f.tags } onChange={ set( 'tags' ) } options={ [ { value: 'news', label: 'Novità' }, { value: 'promo', label: 'Promozioni' }, { value: 'eventi', label: 'Eventi', hint: 'Solo chi è vicino' } ] } />
+					<SelectField label="Fuso orario" optional value={ f.zone } onChange={ set( 'zone' ) } options={ zones.map( ( z ) => ( { value: z, label: z } ) ) } />
+					<SelectField label="Con un errore" value="" options={ [ { value: '', label: '—' }, { value: 'a', label: 'Una scelta' } ] } error="Scegli la lista: senza non si può inviare." />
+					<SelectField label="Disattivato" disabled value="a" options={ [ { value: 'a', label: 'Non si cambia' } ] } />
+				</Fields>
+			</Card>
+			<Card title="Date e orari" subtitle="Scritti o scelti; giorni e orari che non si possono scegliere restano visibili, barrati.">
+				<Fields grid>
+					<DateField label="Giorno dell’appuntamento" value={ f.day } onChange={ set( 'day' ) } min="today" disabledDays={ [ 0 ] } help="Da oggi in poi; la domenica è chiuso." />
+					<TimeField label="Orario" value={ f.time } onChange={ set( 'time' ) } min="09:00" max="19:00" step={ 30 } disabledTimes={ [ '13:00', '13:30' ] } help="Dalle 9 alle 19, ogni mezz’ora." />
+					<DateField label="Dal" value={ f.from } onChange={ set( 'from' ) } />
+					<DateTimeField label="Invia il" value={ f.at } onChange={ set( 'at' ) } min="2026-12-14T10:00" help="Nel fuso orario del sito." />
+				</Fields>
+			</Card>
+			<Card title="Numeri, colori, file">
+				<Fields grid>
+					<NumberField label="Conserva le richieste per" suffix="giorni" min={ 1 } max={ 365 } value={ f.days } onChange={ set( 'days' ) } />
+					<NumberField label="Prezzo" prefix="€" step="0.5" min={ 0 } value={ f.price } onChange={ set( 'price' ) } />
+					<ColorField label="Colore del servizio" value={ f.colour } onChange={ set( 'colour' ) } />
+					<FileField label="Importa un modulo" accept="application/json,.json" help="Il file .json esportato da un altro sito." />
+					<TextField label="Sola lettura" value="Non si cambia, si copia" readOnly />
+					<NumberField label="Disattivato" value="3" disabled />
+					<CheckboxField label="Invia una copia a me" checked help="Ricevi ogni iscrizione anche per email." onChange={ () => {} } />
+					<RadioField label="Quando" value="day" onChange={ () => {} } options={ [ { value: 'day', label: 'Ogni giorno' }, { value: 'week', label: 'Ogni lunedì' } ] } />
+				</Fields>
+				<p><Button variant="secondary" onClick={ () => setOpen( true ) }>Apri una finestra con dei campi</Button></p>
+			</Card>
+			<Card title="Una tabella vuota" flush divided>
+				<Table columns={ [ { key: 'page', label: 'Pagina', main: true }, { key: 'views', label: 'Visite', type: 'num' }, { key: 'time', label: 'Tempo', type: 'num' } ] } rows={ [] } empty="Niente in questo periodo. I clic su numeri di telefono, indirizzi email e file si contano da soli; per gli altri aggiungi data-visite-event a un elemento." />
+				<Pager page={ 1 } total={ 0 } perPage={ 25 } />
+			</Card>
+			<Card title="Una tabella a mano, vuota" flush divided>
+				<Table head={ [ 'Servizio', { label: 'Durata', num: true }, { label: 'Prezzo', num: true } ] }>
+					<EmptyRow colSpan={ 3 }>Nessun servizio. Aggiungine uno per aprire le prenotazioni.</EmptyRow>
+				</Table>
+			</Card>
+			<Card title="Ultime visite">
+				<Empty compact title="Niente in questo periodo." />
+			</Card>
+			{ open && (
+				<Modal title="Sposta l’appuntamento" onClose={ () => setOpen( false ) } actions={ <><Button variant="tertiary" onClick={ () => setOpen( false ) }>Annulla</Button><Button variant="primary" onClick={ () => setOpen( false ) }>Sposta</Button></> }>
+					<Fields>
+						<DateField label="Giorno" value={ f.day } onChange={ set( 'day' ) } min="today" />
+						<TimeField label="Orario" value={ f.time } onChange={ set( 'time' ) } />
+						<SelectField label="Con" value={ f.list } onChange={ set( 'list' ) } options={ [ { value: 'clienti', label: 'Chi è libero' }, { value: 'eventi', label: 'Giulia' } ] } />
+					</Fields>
+				</Modal>
+			) }
+		</>
+	);
+}
+
 function App() {
-	const [ view, setView ] = useState( 'overview' );
+	const [ view, setView ] = useState( window.location.hash.slice( 1 ) || 'overview' );
 	const [ dirty, setDirty ] = useState( false );
 	const [ notice, setNotice ] = useState( { status: 'success', text: '«Novità di dicembre» è partita: 1.284 destinatari.' } );
 	useLeaveWarning( dirty );
-	const titles = { overview: 'Panoramica', requests: 'Richieste', settings: 'Impostazioni', states: 'Stati' };
+	const titles = { overview: 'Panoramica', requests: 'Richieste', settings: 'Impostazioni', states: 'Stati', fields: 'Campi' };
 	return (
 		<>
 			<Header
@@ -355,6 +428,7 @@ function App() {
 					{ key: 'requests', label: 'Richieste', count: 12 },
 					{ key: 'settings', label: 'Impostazioni' },
 					{ key: 'states', label: 'Stati' },
+					{ key: 'fields', label: 'Campi' },
 				] }
 				actions={
 					<>
@@ -368,6 +442,7 @@ function App() {
 			{ view === 'requests' && <Requests /> }
 			{ view === 'settings' && <Settings onDirty={ setDirty } /> }
 			{ view === 'states' && <States /> }
+			{ view === 'fields' && <FieldsView /> }
 		</>
 	);
 }

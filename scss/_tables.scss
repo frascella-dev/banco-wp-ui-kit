@@ -201,8 +201,42 @@ a.banco-table__primary:hover {
 	transition: opacity 0.15s;
 }
 
-.banco-table__empty td {
+/* No rows: one row across the table, its words where the first column's start, wrapped on a
+   phone. Its box is sized by the table's scroll box (a container), never by the columns, and
+   stays in view when the table is wider than the card. */
+.banco-table .banco-table__empty td {
+	background: none;
 	padding: 0;
+	white-space: normal;
+}
+
+.banco-table tbody tr.banco-table__empty:hover td {
+	background: none;
+}
+
+.banco-table-scroll:has(> .banco-table > tbody > .banco-table__empty),
+:where(.banco-app) :not(.banco-table-scroll):has(> table.banco-table > tbody > .banco-table__empty) {
+	container-type: inline-size;
+}
+
+.banco-table__none {
+	box-sizing: border-box;
+	color: var(--banco-muted);
+	left: 0;
+	line-height: 20px;
+	margin: 0;
+	max-width: 100cqw;
+	padding: 18px var(--banco-pad);
+	position: sticky;
+	text-align: left;
+	text-wrap: pretty;
+}
+
+.banco-table__empty .banco-empty {
+	box-sizing: border-box;
+	left: 0;
+	max-width: 100cqw;
+	position: sticky;
 }
 
 @media (max-width: 782px) {

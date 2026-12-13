@@ -158,7 +158,9 @@ export interface AvatarProps { name: string; src?: string; size?: 'small' | 'lar
 export interface TagsProps { items: string[]; onRemove?: ( tag: string ) => void }
 export interface CalloutProps { tone?: Tone | 'brand'; title?: ReactNode; icon?: IconName; children?: ReactNode }
 export interface SnackbarProps { text?: ReactNode; action?: string; onAction?: () => void; icon?: IconName | false; dismissible?: boolean; onDismiss?: () => void; children?: ReactNode }
-export interface EmptyProps { icon?: IconName; title: ReactNode; text?: ReactNode; action?: ReactNode; children?: ReactNode }
+export interface EmptyProps { icon?: IconName; title: ReactNode; text?: ReactNode; action?: ReactNode; /** One quiet line, for a card or a short list. */ compact?: boolean; children?: ReactNode }
+/** A table without rows (markup mode): words in one line where the first column starts, or an element. */
+export interface EmptyRowProps { colSpan: number; children: ReactNode }
 export interface LoadingProps { label?: string }
 export interface SkeletonProps { variant?: 'text' | 'stat' | 'list' | 'table'; count?: number; label?: string }
 
@@ -187,10 +189,80 @@ export interface MenuProps { items: MenuItem[]; label?: string; icon?: IconName;
 
 export interface FieldsProps { grid?: boolean | 3; children?: ReactNode }
 export interface ChecklistProps { legend: ReactNode; hint?: ReactNode; children?: ReactNode }
-interface FieldBase { label?: string; help?: ReactNode; error?: ReactNode; optional?: boolean; demoState?: 'hover' | 'focus'; onChange?: ( value: string ) => void; className?: string; [ prop: string ]: unknown }
+interface FieldBase { label?: string; help?: ReactNode; error?: ReactNode; optional?: boolean; demoState?: 'hover' | 'focus' | 'open'; onChange?: ( value: any ) => void; className?: string; [ prop: string ]: unknown }
 export interface TextFieldProps extends FieldBase { value?: string; placeholder?: string; type?: string; mono?: boolean; disabled?: boolean; readOnly?: boolean; prefix?: ReactNode; suffix?: ReactNode }
 export interface TextareaFieldProps extends FieldBase { value?: string; rows?: number; placeholder?: string; mono?: boolean }
-export interface SelectFieldProps extends FieldBase { options: Array< { value: string; label: string } >; value?: string; onChange?: ( v: string ) => void; compact?: boolean; hideLabel?: boolean }
+/** Banco's select (WAI-ARIA select-only combobox): a button and a listbox; SelectControl's props work too. */
+export interface SelectFieldProps extends FieldBase {
+	options: Array< { value: string | number; label: string; disabled?: boolean; hint?: ReactNode } >;
+	/** A string, or the strings chosen with `multiple`. */
+	value?: string | number | Array< string >;
+	onChange?: ( v: any ) => void;
+	multiple?: boolean;
+	/** Shown, grey, while nothing is chosen. */
+	placeholder?: string;
+	compact?: boolean;
+	hideLabel?: boolean;
+	hideLabelFromVision?: boolean;
+	disabled?: boolean;
+	required?: boolean;
+	/** A hidden <select> with this name, for a form that is submitted. */
+	name?: string;
+	id?: string;
+	className?: string;
+}
+/** A day, typed in the page's language or chosen on a calendar; values in YYYY-MM-DD. */
+export interface DateFieldProps extends FieldBase {
+	value?: string;
+	onChange?: ( v: string ) => void;
+	/** 'today' or YYYY-MM-DD. */
+	min?: string;
+	max?: string;
+	/** Weekdays that cannot be chosen: 0 Sunday … 6 Saturday. */
+	disabledDays?: number[];
+	/** Days that cannot be chosen, YYYY-MM-DD. */
+	disabledDates?: string[];
+	isDayDisabled?: ( iso: string ) => boolean;
+	disabled?: boolean;
+	readOnly?: boolean;
+	required?: boolean;
+	placeholder?: string;
+	compact?: boolean;
+	hideLabel?: boolean;
+	name?: string;
+	id?: string;
+	className?: string;
+}
+/** A time of day, typed or chosen from the times between min and max every step minutes; values in HH:MM. */
+export interface TimeFieldProps extends FieldBase {
+	value?: string;
+	onChange?: ( v: string ) => void;
+	/** HH:MM; default 00:00. */
+	min?: string;
+	/** HH:MM; default 23:59. */
+	max?: string;
+	/** Minutes between the times offered; default 30. */
+	step?: number;
+	disabledTimes?: string[];
+	isTimeDisabled?: ( hhmm: string ) => boolean;
+	disabled?: boolean;
+	readOnly?: boolean;
+	required?: boolean;
+	placeholder?: string;
+	compact?: boolean;
+	hideLabel?: boolean;
+	name?: string;
+	id?: string;
+	className?: string;
+}
+/** A DateField and a TimeField under one label; value YYYY-MM-DDTHH:MM, '' until both are there. */
+export interface DateTimeFieldProps extends FieldBase { value?: string; onChange?: ( v: string ) => void; min?: string; max?: string; step?: number; disabled?: boolean; name?: string; className?: string }
+/** A number with − and +; values as strings, as TextControl gives them. */
+export interface NumberFieldProps extends FieldBase { value?: string | number; onChange?: ( v: string ) => void; min?: number | string; max?: number | string; step?: number | string; prefix?: ReactNode; suffix?: ReactNode; disabled?: boolean; readOnly?: boolean; placeholder?: string; compact?: boolean; hideLabel?: boolean; name?: string; id?: string; className?: string }
+/** A colour: the system's picker and the code, #rrggbb. */
+export interface ColorFieldProps extends FieldBase { value?: string; onChange?: ( v: string ) => void; disabled?: boolean; name?: string; className?: string }
+/** One or more files, of the kinds in accept. */
+export interface FileFieldProps extends FieldBase { accept?: string; multiple?: boolean; onChange?: ( files: FileList | null ) => void; disabled?: boolean; name?: string; className?: string }
 export interface ToggleFieldProps { label: string; checked?: boolean; help?: ReactNode; disabled?: boolean; onChange?: ( checked: boolean ) => void; className?: string }
 export interface CheckboxFieldProps { label: string; checked?: boolean; indeterminate?: boolean; help?: ReactNode; disabled?: boolean; onChange?: ( checked: boolean ) => void; className?: string }
 export interface RadioFieldProps { label?: string; help?: ReactNode; options: Array< { value: string; label: string } >; value?: string; onChange?: ( value: string ) => void; className?: string }
@@ -234,7 +306,8 @@ export declare function BulkBar( props: BulkBarProps ): JSX.Element;
 export declare function Toolbar( props: ToolbarProps ): JSX.Element;
 export declare function Filters( props: FiltersProps ): JSX.Element;
 export declare function Search( props: SearchProps ): JSX.Element;
-export declare function Pager( props: PagerProps ): JSX.Element;
+/** Nothing (null) when total is 0. */
+export declare function Pager( props: PagerProps ): JSX.Element | null;
 export declare function MiniList( props: MiniListProps ): JSX.Element;
 export declare function Timeline( props: TimelineProps ): JSX.Element;
 export declare function Details( props: DetailsProps ): JSX.Element;
@@ -251,6 +324,7 @@ export declare function Tags( props: TagsProps ): JSX.Element;
 export declare function Callout( props: CalloutProps ): JSX.Element;
 export declare function Snackbar( props: SnackbarProps ): JSX.Element;
 export declare function Empty( props: EmptyProps ): JSX.Element;
+export declare function EmptyRow( props: EmptyRowProps ): JSX.Element;
 export declare function Loading( props: LoadingProps ): JSX.Element;
 export declare function Skeleton( props: SkeletonProps ): JSX.Element;
 export declare function Button( props: ButtonProps ): JSX.Element;
@@ -261,6 +335,14 @@ export declare function Checklist( props: ChecklistProps ): JSX.Element;
 export declare function TextField( props: TextFieldProps ): JSX.Element;
 export declare function TextareaField( props: TextareaFieldProps ): JSX.Element;
 export declare function SelectField( props: SelectFieldProps ): JSX.Element;
+export declare function DateField( props: DateFieldProps ): JSX.Element;
+export declare function TimeField( props: TimeFieldProps ): JSX.Element;
+export declare function DateTimeField( props: DateTimeFieldProps ): JSX.Element;
+export declare function NumberField( props: NumberFieldProps ): JSX.Element;
+export declare function ColorField( props: ColorFieldProps ): JSX.Element;
+export declare function FileField( props: FileFieldProps ): JSX.Element;
+/** Gives the plain select, date, time and number inputs of .banco-php-field (or [data-banco-fields]) Banco's fields. */
+export declare function enhance( root?: ParentNode ): void;
 export declare function ToggleField( props: ToggleFieldProps ): JSX.Element;
 export declare function CheckboxField( props: CheckboxFieldProps ): JSX.Element;
 export declare function RadioField( props: RadioFieldProps ): JSX.Element;

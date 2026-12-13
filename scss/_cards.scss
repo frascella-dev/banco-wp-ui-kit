@@ -37,6 +37,7 @@ a.banco-card:focus-visible {
 	justify-content: space-between;
 	align-items: flex-start;
 	display: flex;
+	flex-wrap: wrap;
 	gap: 14px;
 	padding: 20px var(--banco-pad) 0;
 }
@@ -67,8 +68,9 @@ a.banco-card:focus-visible {
 	width: 20px;
 }
 
+/* The actions go under the title when both do not fit (a phone): never on top of it. */
 .banco-card__heading {
-	flex: 1;
+	flex: 1 1 12rem;
 	min-width: 0;
 }
 
@@ -97,8 +99,12 @@ a.banco-card:focus-visible {
 .banco-card__actions {
 	align-items: center;
 	display: flex;
-	flex: none;
+	flex: 0 1 auto;
+	flex-wrap: wrap;
 	gap: 8px;
+	margin-left: auto;
+	max-width: 100%;
+	min-width: 0;
 }
 
 .banco-card__body {

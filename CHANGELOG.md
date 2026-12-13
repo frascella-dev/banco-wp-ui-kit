@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.0 — 2026-12-14
+
+Every control drawn by Banco, none left to the browser.
+
+- **SelectField is Banco's own**: a button and a listbox (the WAI-ARIA select-only combobox), the
+  list in the plugin's colour with a tick on the choice, opened under the field in `<body>` so no
+  card, table or modal cuts it; keys as the pattern asks, letters go to a choice; `multiple`,
+  `placeholder`, `compact`, a hidden `<select>` with `name` for forms. It takes SelectControl's
+  props: a plugin moves by changing the name.
+- **DateField, TimeField, DateTimeField**: typed in the page's language or chosen on a calendar
+  (WAI-ARIA date picker dialog) and from a grid of times; `min`, `max`, days, dates and times that
+  cannot be chosen, `step`; the typed value is checked when the field is left, the error says how
+  to write it.
+- **NumberField** (and `TextField type="number"`) with − and +, **ColorField**, **FileField**.
+- **Every state**: help and error lines on Banco's fields, read only, switched off, radios written
+  by hand, the search box without the browser's ✕, FormTokenField's tokens and the suggestions of
+  it and ComboboxControl drawn as Banco's list.
+- **Pages without React**: `banco.css` draws every input type (the select's own arrow, date, time,
+  file, errors with `aria-invalid`, choices in `banco-php-choices`); the new `dist/banco.js` (needs
+  `wp-element`) gives selects, dates, times and numbers Banco's fields and keeps the page's inputs
+  for the form. `enhance( element )` for markup added later.
+- **Empty tables**: `empty` as words is one row where the first column's text starts, wrapped on
+  a phone, in view when the table scrolls sideways (it was flush with the edge and on one line that
+  widened the table); `EmptyRow` for tables written as markup; `<Empty compact>`; `Pager` draws
+  nothing when there is nothing to page.
+- **Card heads on phones**: the actions (a Segmented) go under the title instead of on top of it.
+- `npm run build` builds `dist/banco.js` too (esbuild); the demo has a *Campi* tab, a page without
+  React and `npm test` (keys, mouse, a submitted form, axe).
+
 ## 0.2.2 — 2026-12-06
 
 - **Checkboxes: the mark in the middle.** WordPress 7.1 centres CheckboxControl's mark with a

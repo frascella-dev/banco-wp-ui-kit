@@ -19,12 +19,13 @@ export {
 	RadioField,
 	Search,
 	Segmented,
-	SelectField,
 	Spinner,
 	TextareaField,
 	TextField,
 	ToggleField,
 } from './controls';
+export { ColorField, DateField, DateTimeField, FileField, NumberField, SelectField, TimeField } from './fields';
+export { enhance } from './enhance';
 export {
 	App,
 	Avatar,
@@ -40,6 +41,7 @@ export {
 	Details,
 	Dot,
 	Empty,
+	EmptyRow,
 	Filters,
 	Grid,
 	Header,

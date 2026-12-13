@@ -557,3 +557,137 @@
 .banco-fields.is-disabled {
 	opacity: 0.55;
 }
+
+/* Read only: the value can be read and copied, not changed. */
+.banco-app .components-text-control__input[readonly],
+.banco-app .components-textarea-control__input[readonly] {
+	background: var(--banco-soft);
+	box-shadow: none;
+}
+
+.banco-app .components-text-control__input[readonly]:hover,
+.banco-app .components-textarea-control__input[readonly]:hover {
+	border-color: var(--banco-field-border);
+}
+
+/* InputControl (prefix, suffix, search) switched off. */
+.banco-app .components-input-control__container:has(input:disabled) {
+	background: var(--banco-soft) !important;
+}
+
+.banco-app .components-input-control__container:has(input:disabled) .components-input-control__backdrop {
+	border-color: var(--banco-line-strong) !important;
+	box-shadow: none !important;
+}
+
+/* WordPress's own controls switched off: the same faint look as Banco's. */
+.banco-app input.components-checkbox-control__input[type="checkbox"]:disabled,
+.banco-app input.components-radio-control__input[type="radio"]:disabled {
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+/* The search box draws its own ✕: not the browser's too. */
+.banco-app input[type="search"]::-webkit-search-cancel-button,
+.banco-app input[type="search"]::-webkit-search-decoration {
+	-webkit-appearance: none;
+}
+
+/* Radios written by hand (a PHP page, a row's choice) look the same as RadioControl's. */
+.banco-app input[type="radio"]:not(.components-radio-control__input) {
+	appearance: none;
+	background: var(--banco-card);
+	border: 1.5px solid var(--banco-field-border);
+	border-radius: 50%;
+	box-shadow: var(--banco-shadow-xs);
+	box-sizing: border-box;
+	cursor: pointer;
+	display: inline-block;
+	flex: none;
+	height: 18px;
+	margin: 0;
+	min-width: 18px;
+	padding: 0;
+	transition: border 0.12s;
+	vertical-align: middle;
+	width: 18px;
+}
+
+.banco-app input[type="radio"]:not(.components-radio-control__input)::before {
+	content: none;
+}
+
+.banco-app input[type="radio"]:not(.components-radio-control__input):hover {
+	border-color: var(--banco-field-hover);
+}
+
+.banco-app input[type="radio"]:not(.components-radio-control__input):checked {
+	border: 5.5px solid var(--banco-brand);
+}
+
+.banco-app input[type="radio"]:not(.components-radio-control__input):focus-visible {
+	box-shadow: 0 0 0 2px var(--banco-card), 0 0 0 4px var(--banco-brand);
+	outline: none;
+}
+
+.banco-app input[type="radio"]:not(.components-radio-control__input):disabled {
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+/* FormTokenField's tokens and the suggestions of it and of ComboboxControl: Banco's list. */
+.banco-app .components-form-token-field__input-container {
+	padding: 4px 6px;
+}
+
+.banco-app .components-form-token-field__token {
+	border-radius: 6px;
+	font-size: 13px;
+}
+
+.banco-app .components-form-token-field__token-text,
+.banco-app .components-form-token-field__remove-token.components-button {
+	background: var(--banco-brand-soft);
+	color: var(--banco-ink);
+}
+
+.banco-app .components-form-token-field__token-text {
+	border-radius: 6px 0 0 6px;
+	line-height: 26px;
+	padding: 0 4px 0 10px;
+}
+
+.banco-app .components-form-token-field__remove-token.components-button {
+	border-radius: 0 6px 6px 0;
+	height: 26px;
+	min-width: 26px;
+}
+
+.banco-app .components-form-token-field__remove-token.components-button:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--banco-brand) 18%, var(--banco-brand-soft));
+	color: var(--banco-ink);
+}
+
+.banco-app .components-form-token-field__suggestions-list {
+	border-top: 1px solid var(--banco-line);
+	margin: 0;
+	padding: 4px;
+}
+
+.banco-app .components-form-token-field__suggestion {
+	border-radius: 6px;
+	color: var(--banco-ink);
+	font-size: 14px;
+	min-height: 36px;
+	padding: 8px 10px;
+}
+
+.banco-app .components-form-token-field__suggestion.is-selected {
+	background: var(--banco-brand);
+	color: #fff;
+}
+
+.banco-app .components-form-token-field__suggestion-match {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
