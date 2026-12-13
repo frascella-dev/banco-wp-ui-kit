@@ -293,13 +293,15 @@ export function Menu( { items, label, icon = 'more', toggleProps, popoverProps }
 /**
  * WordPress's Modal: the question as title, what happens in `lead`, the content, the two answers
  * in `actions` (or a child with slot="actions"). `icon` in a tinted square; `destructive` in red.
+ * Its content is a .banco-app: Banco's fields and buttons look the same as on the page.
  */
-export function Modal( { title, lead, icon, destructive, actions, onClose, children, className, size = 'medium', ...rest } ) {
+export function Modal( { title, lead, icon, destructive, actions, onClose, onRequestClose, children, className, size = 'medium', ...rest } ) {
 	const s = slots( children );
 	const answers = actions || s.actions;
 	return h(
 		WPModal,
-		{ ...rest, title, size, onRequestClose: onClose, className: cx( 'banco-modal-frame', className ) },
+		// onRequestClose too: a plugin moves from WordPress's Modal by changing the import.
+		{ ...rest, title, size, onRequestClose: onClose || onRequestClose, className: cx( 'banco-modal-frame', className ) },
 		// The modal lives in <body>, outside the app: its own .banco-app styles what it holds.
 		h(
 			'div',

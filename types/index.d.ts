@@ -269,7 +269,7 @@ export interface RadioFieldProps { label?: string; help?: ReactNode; options: Ar
 export interface CopyFieldProps { label: string; value: string; help?: ReactNode }
 export interface SegmentedProps { options: Array< { value: string; label: ReactNode; icon?: IconName } >; value?: string; onChange?: ( v: string ) => void; label: string }
 /** WordPress's Modal. */
-export interface ModalProps { title: string; lead?: ReactNode; icon?: IconName; destructive?: boolean; actions?: ReactNode; onClose: () => void; size?: 'small' | 'medium' | 'large' | 'fill'; className?: string; children?: ReactNode }
+export interface ModalProps { title: string; lead?: ReactNode; icon?: IconName; destructive?: boolean; actions?: ReactNode; onClose?: () => void; /** WordPress's name for onClose: either works. */ onRequestClose?: () => void; size?: 'small' | 'medium' | 'large' | 'fill'; className?: string; children?: ReactNode }
 export interface PreviewProps {
 	/** The unsaved settings: a new preview 350ms after each change. */
 	settings?: unknown;
